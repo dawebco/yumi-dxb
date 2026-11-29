@@ -17,6 +17,7 @@ import {
   FiXCircle,
   FiClipboard,
   FiTrendingUp,
+  FiRepeat,
 } from "react-icons/fi";
 
 const links = [
@@ -71,13 +72,23 @@ export default function AdminLayout() {
           ))}
         </nav>
 
-        <button
-          onClick={handleLogout}
-          className="flex items-center gap-3 px-6 py-4 text-sm text-[#8A8178] hover:text-red-600 border-t border-[#ECE8E3]"
-        >
-          <FiLogOut size={18} />
-          Logout
-        </button>
+        <div className="border-t border-[#ECE8E3]">
+          <button
+            onClick={() => navigate("/admin")}
+            className="w-full flex items-center gap-3 px-6 py-3 text-sm text-[#6F6A65] hover:bg-[#F4F0EB] transition"
+          >
+            <FiRepeat size={18} />
+            Switch Store
+          </button>
+
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-6 py-4 text-sm text-[#8A8178] hover:text-red-600"
+          >
+            <FiLogOut size={18} />
+            Logout
+          </button>
+        </div>
       </aside>
 
       <main className="flex-1 p-8 overflow-y-auto">

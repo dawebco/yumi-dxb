@@ -57,6 +57,14 @@ import DiscountProduct from "../pages/admin/DiscountProduct";
 import CustomerOrders from "../pages/admin/CustomerOrders";
 import SalesStockProfit from "../pages/admin/SalesStockProfit";
 import AdminLogin from "../pages/admin/AdminLogin";
+import AdminStoreSelect from "../pages/admin/AdminStoreSelect";
+import OfflineHub from "../pages/admin/OfflineHub";
+import OfflineLayout from "../components/admin/OfflineLayout";
+import OfflineKiosk from "../pages/admin/OfflineKiosk";
+import {
+  getAllOfflineOrders,
+  getOfflineCustomers,
+} from "../firebase/offlineOrderService";
 function CustomerLayout({ children }) {
   return (
     <>
@@ -110,6 +118,59 @@ export default function AppRoutes() {
 
       {/* ---------- Admin ---------- */}
       <Route path="/admin/login" element={<AdminLogin />} />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedAdminRoute>
+            <AdminStoreSelect />
+          </ProtectedAdminRoute>
+        }
+      />
+      <Route
+        path="/admin/offline"
+        element={
+          <ProtectedAdminRoute>
+            <OfflineHub />
+          </ProtectedAdminRoute>
+        }
+      />
+      <Route
+        path="/admin/offline/kiosk"
+        element={
+          <ProtectedAdminRoute>
+            <OfflineKiosk />
+          </ProtectedAdminRoute>
+        }
+      />
+      <Route
+        path="/admin/offline"
+        element={
+          <ProtectedAdminRoute>
+            <OfflineLayout />
+          </ProtectedAdminRoute>
+        }
+      >
+        <Route
+          path="dashboard"
+          element={<Dashboard fetchOrders={getAllOfflineOrders} />}
+        />
+        <Route path="products" element={<ProductList readOnly />} />
+        <Route
+          path="customer-orders"
+          element={<CustomerOrders fetchOrders={getAllOfflineOrders} />}
+        />
+        <Route path="coupons" element={<Coupons />} />
+        <Route path="coupons/new" element={<CouponForm />} />
+        <Route
+          path="reports"
+          element={
+            <Reports
+              fetchOrders={getAllOfflineOrders}
+              fetchCustomers={getOfflineCustomers}
+            />
+          }
+        />
+      </Route>
 
       <Route
         path="/admin"

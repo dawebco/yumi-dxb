@@ -586,7 +586,10 @@ function InventoryTab({ inventory }) {
 /* ══════════════════════════════════════════
    MAIN REPORTS PAGE
    ══════════════════════════════════════════ */
-export default function Reports() {
+export default function Reports({
+  fetchOrders = getAllOrders,
+  fetchCustomers = getAllCustomers,
+}) {
   const [activeTab, setActiveTab] = useState("sales");
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
@@ -597,9 +600,9 @@ export default function Reports() {
   useEffect(() => {
     async function load() {
       const [o, p, c, i] = await Promise.all([
-        getAllOrders(),
+        fetchOrders(),
         getAllProducts(),
-        getAllCustomers(),
+        fetchCustomers(),
         getInventoryData(),
       ]);
       setOrders(o);

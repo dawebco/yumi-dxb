@@ -20,7 +20,7 @@ const STATUS_COLORS = {
   refunded: 'bg-gray-100 text-gray-800'
 };
 
-export default function Dashboard() {
+export default function Dashboard({ fetchOrders = getAllOrders }) {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     totalSales: 0,
@@ -38,7 +38,7 @@ export default function Dashboard() {
       try {
         setLoading(true);
         const [orders, products] = await Promise.all([
-          getAllOrders(),
+          fetchOrders(),
           getAllProducts(),
         ]);
 

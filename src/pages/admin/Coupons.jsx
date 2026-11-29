@@ -40,7 +40,7 @@ export default function Coupons() {
         </h1>
 
         <Link
-          to="/admin/coupons/new"
+          to="new"
           className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#465348] text-white hover:bg-[#39443A]"
         >
           <FiPlus />

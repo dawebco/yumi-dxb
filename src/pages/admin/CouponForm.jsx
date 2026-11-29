@@ -37,7 +37,7 @@ export default function CouponForm() {
 
       alert("Coupon created successfully!");
 
-      navigate("/admin/coupons");
+      navigate("..");
     } catch (err) {
       alert(err.message);
     } finally {

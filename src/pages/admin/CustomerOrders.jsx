@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { FiSearch, FiDownload } from 'react-icons/fi';
 import { getAllOrders } from '../../firebase/orderService';
 
-const CustomerOrders = () => {
+const CustomerOrders = ({ fetchOrders: getOrdersFn = getAllOrders }) => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -17,7 +17,7 @@ const CustomerOrders = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const fetchedOrders = await getAllOrders();
+      const fetchedOrders = await getOrdersFn();
       setOrders(fetchedOrders || []);
     } catch (err) {
       console.error('Error fetching orders:', err);

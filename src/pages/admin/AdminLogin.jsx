@@ -24,7 +24,7 @@ export default function AdminLogin() {
         return;
       }
 
-      navigate("/admin/dashboard");
+      navigate("/admin");
     } catch (err) {
       setError("Invalid email or password.");
       setLoading(false);
