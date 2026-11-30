@@ -289,45 +289,6 @@ const handleDeleteAddress = async (addressId) => {
       // For now we simulate a successful payment so the rest of the
       // flow (order creation, admin order management) can be built
       // and tested end-to-end.
-      if (paymentMethod === "cod") {
-
-  const orderId = await createOrder({
-    userId: user?.uid || null,
-    guestEmail: user ? null : guestEmail,
-    items,
-
-    shippingAddress: {
-      ...address,
-      email: user?.email || guestEmail,
-    },
-
-    subtotal,
-    discount: finalDiscount,
-    total: finalTotal,
-    couponCode: finalCouponCode,
-
-    paymentMethod: "Cash On Delivery",
-    paymentStatus: "Pending",
-  });
-
-  for (const item of items) {
-    await updateProductStock(
-      item.productId,
-      item.size,
-      item.quantity
-    );
-  }
-  
-
-
- 
-
-await clearCart();
-
-navigate(`/order-confirmation/${orderId}`);
-
-  return;
-}
 // Create Razorpay Order from Vercel API
 
 const orderResponse = await fetch("/api/create-order", {
@@ -752,16 +713,6 @@ paymentObject.on("payment.failed", function (response) {
       <span>Online Payment (UPI / Card / Net Banking)</span>
     </label>
 
-    <label className="flex items-center gap-3 border rounded-xl p-4 cursor-pointer">
-      <input
-        type="radio"
-        value="cod"
-        checked={paymentMethod === "cod"}
-        onChange={(e) => setPaymentMethod(e.target.value)}
-      />
-
-      <span>Cash On Delivery</span>
-    </label>
 
   </div>
 </div>

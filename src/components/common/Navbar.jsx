@@ -26,7 +26,15 @@ export default function Navbar() {
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [wishlistCount, setWishlistCount] = useState(0);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
+    setMobileOpen(false);
+    setShopOpen(false);
+  }
 
   const { user, accountOpen, setAccountOpen } = useAuth();
   const { totalItems } = useCart();
@@ -354,16 +362,51 @@ export default function Navbar() {
             </div>
 
             <nav className="flex flex-col p-6 gap-1 text-base">
+              <Link
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
+              >
+                Home
+              </Link>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileShopOpen((prev) => !prev)}
+                  className="w-full min-h-[44px] flex items-center justify-between px-2 rounded-lg hover:bg-[#F8F5F1] font-medium"
+                >
+                  <span>Shop</span>
+                  <FiChevronDown
+                    className={`transition duration-200 ${mobileShopOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {mobileShopOpen && (
+                  <div className="pl-4 flex flex-col gap-1 border-l border-[#ECE8E3] ml-2 my-1">
+                    {[
+                      { to: "/catalog", label: "All Products" },
+                      { to: "/nightwear", label: "Nightwear" },
+                      { to: "/abayas", label: "Abayas" },
+                      { to: "/kaftans", label: "Kaftans" },
+                      { to: "/coord-sets", label: "Co-ord Sets" },
+                      { to: "/new-arrivals", label: "New Arrivals" },
+                      { to: "/best-sellers", label: "Best Sellers" },
+                    ].map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setMobileOpen(false)}
+                        className="min-h-[44px] flex items-center px-2 text-sm text-[#6F6A65] rounded-lg hover:bg-[#F8F5F1]"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {[
-                { to: "/", label: "Home" },
-                { to: "/shop", label: "All Products" },
-                { to: "/abayas", label: "Abayas" },
-                { to: "/nightwear", label: "Nightwear" },
-                { to: "/kaftans", label: "Kaftans" },
-                { to: "/coord-sets", label: "Co-ord Sets" },
-                { to: "/new-arrivals", label: "New Arrivals" },
-                { to: "/best-sellers", label: "Best Sellers" },
-                { to: "/our-story", label: "Our Story" },
+                { to: "/about-us", label: "About Us" },
                 { to: "/contact", label: "Contact Us" },
                 { to: "/wishlist", label: "Wishlist" },
                 { to: "/cart", label: "Cart" },

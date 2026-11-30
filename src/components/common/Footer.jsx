@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Column 1: FAQ */}
           <div>
             <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#7E222A] tracking-tight mb-5">
-              FAQ
+              Information
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs sm:text-sm text-neutral-600 font-light">
               <li>
@@ -42,7 +42,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/faq" className="hover:text-black transition">
-                  How to Place an Order
+                  FAQs
                 </Link>
               </li>
               <li>

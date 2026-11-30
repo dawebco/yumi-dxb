@@ -31,6 +31,7 @@ import Shipping from "../pages/customer/Shipping";
 import Returns from "../pages/customer/Returns";
 import PrivacyPolicy from "../pages/customer/PrivacyPolicy";
 import Terms from "../pages/customer/Terms";
+import NotFound from "../pages/customer/NotFound";
 
 // Admin
 import AdminLayout from "../components/admin/AdminLayout";
@@ -210,6 +211,9 @@ export default function AppRoutes() {
 />
 
 </Route>
+
+      {/* ---------- 404 Fallback ---------- */}
+      <Route path="*" element={<CustomerLayout><NotFound /></CustomerLayout>} />
 
 </Routes>
   );
