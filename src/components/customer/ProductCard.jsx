@@ -106,7 +106,9 @@ setWishlistDocId(docId);
         <img
           src={image}
           alt={title}
-          className="w-full h-[380px] object-cover transition duration-700 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+          className="w-full aspect-[3/4] object-cover transition duration-700 group-hover:scale-105"
         />
 
         {/* Wishlist */}
@@ -143,9 +145,9 @@ setWishlistDocId(docId);
 
       {/* Details */}
 
-      <div className="p-6 flex flex-col h-[220px]">
+      <div className="p-4 sm:p-6 flex flex-col flex-1">
 
-        <h3 className="font-serif text-2xl text-[#2E2A27]">
+        <h3 className="font-serif text-lg sm:text-2xl text-[#2E2A27] line-clamp-2">
           {title}
         </h3>
 

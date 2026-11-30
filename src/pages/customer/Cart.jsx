@@ -98,13 +98,15 @@ const total = Math.max(subtotal - discount, 0);
 
               <div
                 key={item.id}
-                className="bg-white rounded-3xl shadow-sm p-6 flex gap-6 items-center"
+                className="bg-white rounded-3xl shadow-sm p-4 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center"
               >
 
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-32 h-40 object-cover rounded-2xl"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full sm:w-32 h-56 sm:h-40 object-cover rounded-2xl"
                 />
 
                 <div className="flex-1">
@@ -125,7 +127,7 @@ const total = Math.max(subtotal - discount, 0);
                       onClick={() =>
                         updateQuantity(item.id, item.quantity - 1)
                       }
-                      className="w-10 h-10 rounded-full border hover:bg-[#465348] hover:text-white transition"
+                      className="w-11 h-11 flex items-center justify-center rounded-full border hover:bg-[#465348] hover:text-white transition"
                     >
                       <FiMinus />
                     </button>
@@ -138,7 +140,7 @@ const total = Math.max(subtotal - discount, 0);
                       onClick={() =>
                         updateQuantity(item.id, item.quantity + 1)
 }
-                      className="w-10 h-10 rounded-full border hover:bg-[#465348] hover:text-white transition"
+                      className="w-11 h-11 flex items-center justify-center rounded-full border hover:bg-[#465348] hover:text-white transition"
                     >
                       <FiPlus />
                     </button>
@@ -151,7 +153,7 @@ const total = Math.max(subtotal - discount, 0);
 
                 <button
                   onClick={() => removeFromCart(item.id)}
-                  className="text-red-500 hover:text-red-700 transition"
+                  className="w-11 h-11 flex items-center justify-center self-end sm:self-center text-red-500 hover:text-red-700 transition"
                 >
                   <FiTrash2 size={22} />
                 </button>

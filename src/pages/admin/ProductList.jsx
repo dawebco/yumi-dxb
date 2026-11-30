@@ -66,7 +66,7 @@ export default function ProductList({ readOnly = false }) {
       ) : filtered.length === 0 ? (
         <p className="text-[#8A8178]">No products found.</p>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-x-auto">
           <table className="w-full text-left">
             <thead className="bg-[#F8F5F1] text-sm text-[#8A8178] uppercase tracking-wide">
               <tr>
@@ -92,6 +92,8 @@ export default function ProductList({ readOnly = false }) {
                       <img
                         src={product.images?.[0]}
                         alt={product.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-14 h-14 rounded-xl object-cover bg-[#F4F0EB]"
                       />
                     </td>

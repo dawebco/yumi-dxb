@@ -32,7 +32,7 @@ export default function CancelledOrders() {
         </div>
       ) : (
 
-        <div className="bg-white rounded-2xl overflow-hidden">
+        <div className="bg-white rounded-2xl overflow-x-auto">
 
           <table className="w-full">
 

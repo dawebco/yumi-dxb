@@ -28,7 +28,7 @@ export default function Invoice({ order }) {
         <div>
 
           <img
-            src="https://res.cloudinary.com/uejgq1gu/image/upload/v1784818786/logo_r2eqkh.png"
+            src="https://res.cloudinary.com/uejgq1gu/image/upload/f_auto,q_auto,w_360/v1784818786/logo_r2eqkh.png"
             alt="logo"
             style={{
               width: "180px",

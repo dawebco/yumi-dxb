@@ -363,7 +363,7 @@ function startListening() {
   }
   setIsOpen((open) => !open);
 }} aria-expanded={isOpen} aria-label={isOpen ? "Close Yumi Assistant" : "Open Yumi Assistant"}>
-        {isOpen ? <FiX /> : <img src={logo} alt="" />}
+        {isOpen ? <FiX /> : <img src={logo} alt="" loading="lazy" decoding="async" />}
       </button>
     </div>
   );

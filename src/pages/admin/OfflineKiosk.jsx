@@ -291,7 +291,7 @@ export default function OfflineKiosk() {
         </div>
 
         {/* Stepper */}
-        <div className="flex items-center gap-2 text-xs font-medium">
+        <div className="flex items-center gap-2 text-xs font-medium overflow-x-auto max-w-full pb-1">
           {STEPS.map((s, idx) => (
             <div key={s.id} className="flex items-center gap-2">
               <span
@@ -328,7 +328,7 @@ export default function OfflineKiosk() {
         {step === 1 && (
           <div>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <div className="relative flex-1 min-w-[240px] max-w-md">
+              <div className="relative flex-1 w-full sm:min-w-[240px] max-w-md">
                 <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A8178]" />
                 <input
                   type="text"
@@ -378,6 +378,8 @@ export default function OfflineKiosk() {
                           <img
                             src={product.images[0]}
                             alt={product.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         )}
@@ -505,6 +507,8 @@ export default function OfflineKiosk() {
                         <img
                           src={item.image}
                           alt={item.name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-16 h-16 rounded-xl object-cover bg-[#F4F0EB]"
                         />
                       )}
@@ -745,7 +749,8 @@ export default function OfflineKiosk() {
                 </div>
               </div>
 
-              <table className="w-full text-sm mb-6">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm mb-6">
                 <thead className="border-b border-[#ECE8E3] text-xs text-[#8A8178] uppercase">
                   <tr>
                     <th className="py-2 text-left">Item</th>
@@ -767,6 +772,7 @@ export default function OfflineKiosk() {
                   ))}
                 </tbody>
               </table>
+              </div>
 
               <div className="space-y-2 text-sm border-t border-[#ECE8E3] pt-4">
                 <div className="flex justify-between text-[#6F6A65]">

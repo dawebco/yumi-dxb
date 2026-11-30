@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useRecentlyViewed } from "../../context/RecentlyViewedContext";
+import LazyImage from "../common/LazyImage";
 
 export default function RecentlyViewed() {
   const { recentProducts } = useRecentlyViewed();
@@ -7,72 +8,62 @@ export default function RecentlyViewed() {
   if (!recentProducts.length) return null;
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20">
-      <h2 className="text-3xl font-serif text-[#2E2A27] mb-10">
+    <section className="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
+      <h2 className="text-3xl sm:text-4xl font-editorial font-bold text-[#7E222A] tracking-tight mb-8 sm:mb-12">
         Recently Viewed
       </h2>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
         {recentProducts.map((product) => (
           <Link
             key={product.id}
             to={`/product/${product.id}`}
-            className="group"
+            className="group flex flex-col"
           >
-            <div className="bg-white rounded-2xl overflow-hidden border border-[#ECE8E3] hover:shadow-lg transition flex flex-col h-full">
+            <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
+              {product.discountActive && (
+                <span className="absolute top-2.5 left-2.5 z-10 bg-[#465348] text-white text-[11px] font-medium px-2.5 py-1 rounded-full">
+                  {product.discountType === "percentage"
+                    ? `${product.discountValue}% OFF`
+                    : "SALE"}
+                </span>
+              )}
 
-              <div className="relative">
+              <LazyImage
+                src={product.images?.[0]}
+                alt={product.name}
+                wrapperClassName="w-full h-full"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
+              />
+            </div>
 
-  {product.discountActive && (
-    <span className="absolute top-3 left-3 z-10 bg-[#465348] text-white text-xs px-3 py-2 rounded-full">
-      {product.discountType === "percentage"
-        ? `${product.discountValue}% OFF`
-        : "SALE"}
-    </span>
-  )}
-
-  <img
-    src={product.images?.[0]}
-    alt={product.name}
-    className="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
-  />
-
-</div>
-
-              <div className="p-4 flex flex-col flex-1">
-
-                <h3 className="font-serif text-xl text-[#2E2A27] leading-tight min-h-[56px] line-clamp-2">
+            <div className="pt-3 sm:pt-4 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 className="text-sm font-medium text-neutral-900 line-clamp-1 group-hover:text-[#7E222A] transition">
                   {product.name}
                 </h3>
 
-                <div className="mt-2 min-h-[52px]">
-  {product.discountActive ? (
-    <>
-      <p className="text-sm text-gray-400 line-through">
-        ₹{product.price?.toLocaleString()}
-      </p>
-
-      <p className="text-xl font-bold text-green-600">
-  ₹{product.discountedPrice?.toLocaleString()}
-</p>
-
-
-    </>
-  ) : (
-    <p className="text-xl font-semibold text-[#2E2A27]">
-      ₹{product.price?.toLocaleString()}
-    </p>
-  )}
-</div>
-<button
-  type="button"
-  className="mt-auto w-full py-3 rounded-full bg-[#465348] text-white text-center cursor-pointer"
->
-  View Product
-</button>
-
+                <div className="mt-1">
+                  {product.discountActive ? (
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-green-700">
+                        ₹{product.discountedPrice?.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-xs text-neutral-400 line-through">
+                        ₹{product.price?.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="text-sm font-semibold text-neutral-800">
+                      ₹{product.price?.toLocaleString("en-IN")}
+                    </p>
+                  )}
+                </div>
               </div>
 
+              <span className="mt-3 w-full min-h-[44px] inline-flex items-center justify-center border border-neutral-300 text-xs uppercase tracking-[0.15em] font-medium text-neutral-800 group-hover:border-black group-hover:bg-black group-hover:text-white transition duration-300">
+                View Product
+              </span>
             </div>
           </Link>
         ))}

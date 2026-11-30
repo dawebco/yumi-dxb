@@ -3,70 +3,39 @@ import { useEffect, useState } from "react";
 import { getAllProducts } from "../../firebase/productService";
 import { useCart } from "../../context/CartContext";
 import { FiHeart } from "react-icons/fi";
-
-// Fallback high-fashion products in case database is empty or loading
-import model1 from "../../assets/images/products/azure-bloom-model.png";
-import model2 from "../../assets/images/products/black-model.png";
-import model3 from "../../assets/images/products/crimson-bloom-model.png";
-import model4 from "../../assets/images/products/desert-rose-model.png";
-
-const FALLBACK_BESTSELLERS = [
-  {
-    id: "midi-dress",
-    name: "Classic Silk Midi Dress",
-    price: 6500,
-    image: model2,
-  },
-  {
-    id: "maxi-dress",
-    name: "Signature White Maxi",
-    price: 8400,
-    image: model1,
-  },
-  {
-    id: "starlight-abaya",
-    name: "Starlight Embellished Abaya",
-    price: 6800,
-    image: model3,
-  },
-  {
-    id: "cloud-kaftan",
-    name: "Cloud Tiered Kaftan",
-    price: 7000,
-    image: model4,
-  },
-];
+import LazyImage from "../common/LazyImage";
 
 export default function BestSellers() {
   const [products, setProducts] = useState([]);
-  const [wishlist, setWishlist] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("wishlist")) || [];
+    } catch {
+      return [];
+    }
+  });
   const { addToCart } = useCart();
 
   useEffect(() => {
-    loadProducts();
-    try {
-      const saved = JSON.parse(localStorage.getItem("wishlist")) || [];
-      setWishlist(saved);
-    } catch {
-      setWishlist([]);
-    }
-  }, []);
+    let active = true;
+    getAllProducts()
+      .then((data) => {
+        if (!active) return;
+        const best = (data || []).filter((p) => p.bestSeller === true).slice(0, 4);
+        setProducts(best.length > 0 ? best : (data || []).slice(0, 4));
+      })
+      .catch(() => {
+        if (active) setProducts([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-  async function loadProducts() {
-    try {
-      const data = await getAllProducts();
-      const best = (data || []).filter((p) => p.bestSeller === true).slice(0, 4);
-      if (best.length > 0) {
-        setProducts(best);
-      } else if (data && data.length > 0) {
-        setProducts(data.slice(0, 4));
-      } else {
-        setProducts(FALLBACK_BESTSELLERS);
-      }
-    } catch {
-      setProducts(FALLBACK_BESTSELLERS);
-    }
-  }
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const toggleWishlist = (productId) => {
     const next = wishlist.includes(productId)
@@ -84,88 +53,92 @@ export default function BestSellers() {
         alert(`${product.name} added to your bag!`);
       }
     } catch {
-      // fallback
+      // handled by CartContext
     }
   };
 
-  const displayList = products.length > 0 ? products : FALLBACK_BESTSELLERS;
+  if (!loading && products.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-white text-neutral-900 border-b border-neutral-100">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        {/* Section Header */}
-        <div className="flex items-end justify-between mb-12 sm:mb-16">
+    <section className="py-14 sm:py-20 bg-white text-neutral-900 border-b border-neutral-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="flex items-end justify-between gap-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-5xl font-editorial font-bold text-[#7E222A] tracking-tight">
             Bestsellers
           </h2>
 
           <Link
             to="/best-sellers"
-            className="px-6 py-2 border border-neutral-800 text-xs font-medium uppercase tracking-[0.15em] hover:bg-black hover:text-white transition duration-300"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2 border border-neutral-800 text-xs font-medium uppercase tracking-[0.15em] hover:bg-black hover:text-white transition duration-300"
           >
             View All
           </Link>
         </div>
 
-        {/* 4-Column Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {displayList.map((product) => {
-            const isWish = wishlist.includes(product.id);
-            const imageSrc =
-              product.images?.[0] || product.image || FALLBACK_BESTSELLERS[0].image;
+        {loading ? (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="animate-pulse">
+                <div className="aspect-[3/4] bg-neutral-200" />
+                <div className="h-4 bg-neutral-200 mt-4 w-3/4" />
+                <div className="h-4 bg-neutral-200 mt-2 w-1/3" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+            {products.map((product) => {
+              const isWish = wishlist.includes(product.id);
+              const imageSrc = product.images?.[0] || product.image || "";
 
-            return (
-              <div key={product.id} className="group flex flex-col">
-                {/* Image Container with Wishlist Icon */}
-                <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
-                  <Link to={`/product/${product.id}`} className="block h-full w-full">
-                    <img
-                      src={imageSrc}
-                      alt={product.name}
-                      className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
-                    />
-                  </Link>
-
-                  {/* Wishlist Toggle Button */}
-                  <button
-                    onClick={() => toggleWishlist(product.id)}
-                    className={`absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center transition shadow-sm hover:scale-110 ${
-                      isWish ? "text-[#7E222A]" : "text-neutral-600 hover:text-black"
-                    }`}
-                    aria-label="Wishlist"
-                  >
-                    <FiHeart
-                      className={`text-sm ${isWish ? "fill-current" : ""}`}
-                    />
-                  </button>
-                </div>
-
-                {/* Product Meta */}
-                <div className="pt-4 pb-2 flex-1 flex flex-col justify-between">
-                  <div>
-                    <Link
-                      to={`/product/${product.id}`}
-                      className="text-sm font-medium text-neutral-900 hover:text-[#7E222A] transition line-clamp-1"
-                    >
-                      {product.name}
+              return (
+                <div key={product.id} className="group flex flex-col">
+                  <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
+                    <Link to={`/product/${product.id}`} className="block h-full w-full">
+                      <LazyImage
+                        src={imageSrc}
+                        alt={product.name}
+                        wrapperClassName="w-full h-full"
+                        className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
+                      />
                     </Link>
-                    <p className="mt-1 text-sm font-semibold text-neutral-800">
-                      ₹{Number(product.price).toLocaleString()}
-                    </p>
+
+                    <button
+                      onClick={() => toggleWishlist(product.id)}
+                      className={`absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center transition shadow-sm hover:scale-105 ${
+                        isWish ? "text-[#7E222A]" : "text-neutral-600 hover:text-black"
+                      }`}
+                      aria-label="Toggle Wishlist"
+                    >
+                      <FiHeart className={`text-base ${isWish ? "fill-current" : ""}`} />
+                    </button>
                   </div>
 
-                  {/* Add to Bag Outline Button (matching "В корзину" in mockup) */}
-                  <button
-                    onClick={() => handleQuickAdd(product)}
-                    className="mt-4 w-full py-2.5 border border-neutral-300 text-xs uppercase tracking-[0.15em] font-medium text-neutral-800 hover:border-black hover:bg-black hover:text-white transition duration-300"
-                  >
-                    Add to Bag
-                  </button>
+                  <div className="pt-3 sm:pt-4 pb-2 flex-1 flex flex-col justify-between">
+                    <div>
+                      <Link
+                        to={`/product/${product.id}`}
+                        className="text-sm font-medium text-neutral-900 hover:text-[#7E222A] transition line-clamp-1"
+                      >
+                        {product.name}
+                      </Link>
+                      <p className="mt-1 text-sm font-semibold text-neutral-800">
+                        ₹{Number(product.price).toLocaleString("en-IN")}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => handleQuickAdd(product)}
+                      className="mt-3 w-full min-h-[44px] py-2.5 border border-neutral-300 text-xs uppercase tracking-[0.15em] font-medium text-neutral-800 hover:border-black hover:bg-black hover:text-white transition duration-300"
+                    >
+                      Add to Bag
+                    </button>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -49,7 +49,7 @@ export default function Coupons() {
 
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-x-auto">
 
         <table className="w-full">
 

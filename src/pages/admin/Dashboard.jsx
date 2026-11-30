@@ -265,7 +265,7 @@ export default function Dashboard({ fetchOrders = getAllOrders }) {
                       <td className="p-3">
                         <div className="flex items-center gap-3">
                           {item.image ? (
-                            <img src={item.image} alt={item.name} className="w-10 h-10 rounded object-cover border border-[#ECE8E3]" />
+                            <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-10 h-10 rounded object-cover border border-[#ECE8E3]" />
                           ) : (
                             <div className="w-10 h-10 rounded bg-[#F8F5F1] border border-[#ECE8E3]"></div>
                           )}
@@ -312,7 +312,7 @@ export default function Dashboard({ fetchOrders = getAllOrders }) {
                       <td className="p-3">
                         <div className="flex items-center gap-3">
                           {item.image ? (
-                            <img src={item.image} alt={item.name} className="w-8 h-8 rounded object-cover border border-[#ECE8E3]" />
+                            <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-8 h-8 rounded object-cover border border-[#ECE8E3]" />
                           ) : (
                             <div className="w-8 h-8 rounded bg-[#F8F5F1] border border-[#ECE8E3]"></div>
                           )}

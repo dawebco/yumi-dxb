@@ -82,6 +82,7 @@ export default function AppRoutes() {
       {/* ---------- Customer-facing ---------- */}
       <Route path="/" element={<CustomerLayout><Home /></CustomerLayout>} />
       <Route path="/shop" element={<CustomerLayout><Shop /></CustomerLayout>} />
+      <Route path="/catalog" element={<CustomerLayout><Shop /></CustomerLayout>} />
       <Route path="/product/:id" element={<CustomerLayout><ProductDetails /></CustomerLayout>} />
       <Route path="/login" element={<CustomerLayout><Login /></CustomerLayout>} />
       <Route path="/signup" element={<CustomerLayout><Signup /></CustomerLayout>} />

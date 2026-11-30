@@ -203,19 +203,23 @@ const handleAddToCart = async () => {
             <img
               src={images[activeImage]}
               alt={product.name}
-              className="w-full h-[700px] object-cover"
+              loading="eager"
+              decoding="async"
+              className="w-full h-[380px] sm:h-[520px] lg:h-[680px] object-cover"
             />
           </div>
 
           {images.length > 1 && (
-            <div className="flex gap-4 mt-6">
+            <div className="flex gap-3 sm:gap-4 mt-4 sm:mt-6 overflow-x-auto pb-2">
               {images.map((img, i) => (
                 <img
                   key={img}
                   src={img}
                   alt=""
                   onClick={() => setActiveImage(i)}
-                  className={`w-24 h-24 rounded-2xl object-cover border cursor-pointer transition ${
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl object-cover border cursor-pointer transition ${
                     activeImage === i ? "border-[#465348] border-2" : ""
                   }`}
                 />
@@ -230,7 +234,7 @@ const handleAddToCart = async () => {
             {product.category}
           </p>
 
-          <h1 className="mt-3 text-5xl font-serif text-[#2E2A27]">
+          <h1 className="mt-3 text-3xl sm:text-5xl font-serif text-[#2E2A27]">
             {product.name}
           </h1>
 

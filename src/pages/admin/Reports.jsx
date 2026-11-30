@@ -78,7 +78,7 @@ function SimpleBar({ label, value, maxValue, color = "#465348" }) {
 /* ───────── Table wrapper ───────── */
 function DataTable({ headers, rows, renderRow }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-hidden">
+    <div className="bg-white rounded-2xl border border-[#ECE8E3] overflow-x-auto">
       <table className="w-full text-left">
         <thead className="bg-[#F8F5F1] text-xs text-[#8A8178] uppercase tracking-wider">
           <tr>

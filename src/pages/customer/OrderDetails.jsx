@@ -377,7 +377,7 @@ async function handleCancelOrder() {
 
       {showCancel && (
   <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-    <div className="bg-white rounded-2xl p-8 w-[420px]">
+    <div className="bg-white rounded-2xl p-6 sm:p-8 w-[calc(100%-2rem)] max-w-md">
 
       <h2 className="text-2xl font-semibold mb-6">
         Cancel Order
