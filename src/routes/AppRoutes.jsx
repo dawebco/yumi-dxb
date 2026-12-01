@@ -66,6 +66,11 @@ import {
   getAllOfflineOrders,
   getOfflineCustomers,
 } from "../firebase/offlineOrderService";
+import CombinedLayout from "../components/admin/CombinedLayout";
+import {
+  getCombinedOrders,
+  getCombinedCustomers,
+} from "../firebase/combinedStoreService";
 function CustomerLayout({ children }) {
   return (
     <>
@@ -169,6 +174,32 @@ export default function AppRoutes() {
             <Reports
               fetchOrders={getAllOfflineOrders}
               fetchCustomers={getOfflineCustomers}
+            />
+          }
+        />
+      </Route>
+      <Route
+        path="/admin/combined"
+        element={
+          <ProtectedAdminRoute>
+            <CombinedLayout />
+          </ProtectedAdminRoute>
+        }
+      >
+        <Route
+          path="dashboard"
+          element={<Dashboard fetchOrders={getCombinedOrders} />}
+        />
+        <Route
+          path="customer-orders"
+          element={<CustomerOrders fetchOrders={getCombinedOrders} />}
+        />
+        <Route
+          path="reports"
+          element={
+            <Reports
+              fetchOrders={getCombinedOrders}
+              fetchCustomers={getCombinedCustomers}
             />
           }
         />
