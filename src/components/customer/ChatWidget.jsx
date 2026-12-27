@@ -5,6 +5,7 @@ import {
   FiMic,
   FiMicOff,
   FiVolume2,
+  FiMessageCircle,
 } from "react-icons/fi";
 import { getAllProducts } from "../../firebase/productService";
 import logo from "../../assets/images/logo/logo.png";
@@ -363,7 +364,8 @@ function startListening() {
   }
   setIsOpen((open) => !open);
 }} aria-expanded={isOpen} aria-label={isOpen ? "Close Yumi Assistant" : "Open Yumi Assistant"}>
-        {isOpen ? <FiX /> : <img src={logo} alt="" loading="lazy" decoding="async" />}
+        {isOpen ? <FiX /> : <FiMessageCircle size={22} strokeWidth={1.75} />}
+        {!isOpen && <span className="yumi-chat__tooltip">Style Assistant</span>}
       </button>
     </div>
   );

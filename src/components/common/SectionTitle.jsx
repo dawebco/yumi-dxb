@@ -1,3 +1,5 @@
+import "../../styles/yumi-home.css";
+
 export default function SectionTitle({
   subtitle,
   title,
@@ -6,22 +8,22 @@ export default function SectionTitle({
 }) {
   return (
     <div
-      className={`mb-16 ${
+      className={`mb-12 sm:mb-16 ${
         center ? "text-center" : "text-left"
       }`}
     >
       {subtitle && (
-        <p className="uppercase tracking-[4px] text-sm text-[#B89B72] font-medium mb-3">
+        <p className="yh-eyebrow text-[#7E222A]">
           {subtitle}
         </p>
       )}
 
-      <h2 className="text-4xl md:text-5xl font-serif text-[#2E2A27] leading-tight">
+      <h2 className="yh-h2">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-5 max-w-2xl mx-auto text-[#6E6A66] text-base leading-8">
+        <p className="mt-5 max-w-2xl mx-auto text-[#6e5d52] text-[15px] leading-7 font-normal">
           {description}
         </p>
       )}

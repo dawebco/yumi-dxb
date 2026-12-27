@@ -11,6 +11,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { sendContactMessage } from "../../firebase/contactService";
 import { addReview } from "../../firebase/reviewService";
 import { useAuth } from "../../context/AuthContext";
+import "../../styles/yumi-home.css";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -134,18 +135,18 @@ export default function Contact() {
   };
 
   return (
-    <main className="bg-[#FAF8F5] min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24 overflow-x-hidden">
+    <main className="yumi-home min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24 overflow-x-hidden">
       {/* Hero Header */}
       <section className="text-center pt-8 pb-10 sm:pb-12 px-4 sm:px-6">
-        <p className="uppercase tracking-[0.25em] text-xs text-[#7E222A] font-semibold">
+        <p className="yh-eyebrow text-[#7E222A]">
           Customer Care & Community
         </p>
 
-        <h1 className="mt-3 text-4xl sm:text-6xl font-editorial font-bold text-[#2E2A27]">
+        <h1 className="yh-h1 mt-3">
           Contact Us
         </h1>
 
-        <p className="max-w-2xl mx-auto mt-4 text-[#6A625B] text-sm sm:text-lg leading-relaxed font-light">
+        <p className="max-w-2xl mx-auto mt-4 text-[#6e5d52] text-sm sm:text-base leading-relaxed font-normal">
           We are here to help. Reach our customer care team or share your thoughts to help us continually elevate your experience.
         </p>
       </section>
@@ -159,18 +160,18 @@ export default function Contact() {
               <div className="mb-8">
                 <h2
                   id="contact-section-heading"
-                  className="text-2xl sm:text-3xl font-editorial font-bold text-[#2E2A27]"
+                  className="yh-h2 !text-[28px] sm:!text-[36px]"
                 >
                   Send us a Message
                 </h2>
-                <p className="text-neutral-500 text-xs sm:text-sm mt-1">
+                <p className="text-[#6e5d52] text-xs sm:text-sm mt-2">
                   Have an inquiry about sizing, orders, or custom requests? Let us know below.
                 </p>
               </div>
 
               <form noValidate onSubmit={handleMessageSubmit} className="space-y-5 flex-1 flex flex-col">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Full Name *
                   </label>
                   <input
@@ -192,7 +193,7 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                    <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                       Email Address *
                     </label>
                     <input
@@ -213,7 +214,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                    <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                       Phone Number
                     </label>
                     <input
@@ -228,7 +229,7 @@ export default function Contact() {
                 </div>
 
                 <div className="flex-1 flex flex-col">
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Your Message *
                   </label>
                   <textarea
@@ -262,7 +263,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={submittingMessage}
-                  className="w-full min-h-[44px] bg-black text-white py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-800 transition disabled:opacity-50"
+                  className="w-full min-h-[44px] bg-black text-white py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-normal hover:bg-neutral-800 transition disabled:opacity-50"
                 >
                   {submittingMessage ? "Sending..." : "Send Message"}
                 </button>
@@ -272,7 +273,7 @@ export default function Contact() {
             {/* Right: Customer Care */}
             <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#ECE8E3] shadow-sm h-full flex flex-col justify-between gap-8">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-editorial font-bold text-[#2E2A27]">
+                <h2 className="yh-h2 !text-[28px] sm:!text-[36px]">
                   Customer Care
                 </h2>
                 <p className="mt-2 text-[#6A625B] text-sm leading-relaxed font-light">
@@ -368,12 +369,12 @@ export default function Contact() {
         <section aria-labelledby="review-section-heading">
           <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#ECE8E3] shadow-sm">
             <div className="mb-8 max-w-2xl">
-              <p className="uppercase tracking-[0.25em] text-xs text-[#7E222A] font-semibold">
+              <p className="yh-eyebrow text-[#7E222A]">
                 Your Feedback Matters
               </p>
               <h2
                 id="review-section-heading"
-                className="mt-2 text-2xl sm:text-3xl font-editorial font-bold text-[#2E2A27]"
+                className="yh-h2 !text-[28px] sm:!text-[36px]"
               >
                 Review Us / Share Your Feedback
               </h2>
@@ -414,7 +415,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Your Name *
                   </label>
                   <input
@@ -435,7 +436,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Email Address
                   </label>
                   <input
@@ -456,7 +457,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Feedback Type
                   </label>
                   <select
@@ -475,7 +476,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                  <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                     Order / Product Ref (Optional)
                   </label>
                   <input
@@ -490,7 +491,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-neutral-500 mb-1.5 font-medium">
+                <label className="block text-[11px] uppercase tracking-[0.16em] text-[#6e5d52] mb-1.5 font-normal">
                   Your Review / Thoughts *
                 </label>
                 <textarea
@@ -525,7 +526,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="w-full sm:w-auto min-h-[44px] px-10 bg-black text-white py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-800 transition disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[44px] px-10 bg-black text-white py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-normal hover:bg-neutral-800 transition disabled:opacity-50"
                 >
                   {submittingReview ? "Submitting..." : "Submit Review"}
                 </button>

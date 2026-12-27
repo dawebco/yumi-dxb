@@ -1,29 +1,44 @@
-import Hero from "../../components/customer/Hero";
-import MarqueeTicker from "../../components/customer/MarqueeTicker";
-import CategoriesSection from "../../components/customer/CategoriesSection";
-import BestSellers from "../../components/customer/BestSellers";
-import EditorialStoryBanner from "../../components/customer/EditorialStoryBanner";
+import HomeHero from "../../components/home/HomeHero";
+import HomeStory from "../../components/home/HomeStory";
+import HomeAtelier from "../../components/home/HomeAtelier";
+import HomeMarquee from "../../components/home/HomeMarquee";
+import HomeIntro from "../../components/home/HomeIntro";
+import { ScrollProgress } from "../../components/home/Motion";
+import HomeCollections from "../../components/home/HomeCollections";
+import HomeProductPreview from "../../components/home/HomeProductPreview";
+import HomeCampaign from "../../components/home/HomeCampaign";
 import RecentlyViewed from "../../components/home/RecentlyViewed";
+import "../../styles/yumi-home.css";
 
 export default function Home() {
   return (
-    <main className="bg-white text-neutral-900 selection:bg-black selection:text-white overflow-x-hidden">
-      {/* 1. Editorial Hero */}
-      <Hero />
+    <main className="yumi-home">
+      {/* Opening curtain (once per visit) and the reading-progress hairline */}
+      <HomeIntro />
+      <ScrollProgress />
 
-      {/* 2. Black Marquee Running Ticker */}
-      <MarqueeTicker />
+      {/* 1. Campaign hero: photograph + logo only */}
+      <HomeHero />
 
-      {/* 3. Categories 4-Column Showcase */}
-      <CategoriesSection />
+      {/* 2. The atelier in 3D, then the fitting room: models try on the prints */}
+      <HomeAtelier />
 
-      {/* 4. Best Sellers Showcase (single instance) */}
-      <BestSellers />
+      {/* 3. Our story */}
+      <HomeStory />
 
-      {/* 5. Editorial Philosophy Story Banner */}
-      <EditorialStoryBanner />
+      {/* A slow running line of the brand's words */}
+      <HomeMarquee />
 
-      {/* 6. Recently Viewed Products */}
+      {/* 4. Collections */}
+      <HomeCollections />
+
+      {/* 5. Product preview (live catalogue, bag + wishlist) */}
+      <HomeProductPreview />
+
+      {/* 6. Campaign */}
+      <HomeCampaign />
+
+      {/* 7. Recently viewed (only when the visitor has history) */}
       <RecentlyViewed />
     </main>
   );

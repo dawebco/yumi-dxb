@@ -1,0 +1,701 @@
+/* ==========================================================================
+   YUMI: the 3D stage
+   The page goes dark once, right after the hero, for the atelier and the
+   fitting room. Everything here sits on an espresso studio lit from above;
+   the light, the silk and the model are drawn in WebGL behind these words.
+   Uses the palette and type set in yumi-home.css.
+   ========================================================================== */
+
+.ya {
+  position: relative;
+  background: #1b1310;
+  color: var(--yh-ivory);
+}
+
+/* one screen, pinned, and four and a half screens of scroll to play it */
+.ya--live {
+  height: calc(100vh + 440vh);
+  height: calc(100svh + 440vh);
+}
+
+.ya__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ya__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.ya.is-ready .ya__canvas {
+  opacity: 1;
+}
+
+/* for keyboard and screen-reader visitors: straight past the story */
+.ya__skip {
+  position: absolute;
+  top: 92px;
+  left: var(--yh-gutter);
+  z-index: 5;
+  padding: 12px 16px;
+  background: var(--yh-ivory);
+  color: var(--yh-espresso);
+  font: 400 13px/1 var(--yh-sans);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ya__skip:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- the three beats: letters stand up one after another ---------- */
+
+.ya-beat {
+  --in: 0;
+  --out: 0;
+  position: absolute;
+  left: var(--yh-gutter);
+  bottom: clamp(44px, 9vh, 100px);
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ya-beat__line {
+  margin: 0;
+  font: 300 clamp(60px, 8.2vw, 132px) / 0.92 var(--yh-serif);
+  letter-spacing: -0.02em;
+  perspective: 900px;
+}
+
+.ya-beat__row {
+  display: block;
+}
+
+.ya-beat__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ya-beat__word + .ya-beat__word {
+  margin-left: 0.2em;
+}
+
+.ya-beat__char {
+  --k: clamp(0, calc((var(--in) * (var(--n) + 5) - var(--i)) / 5), 1);
+  display: inline-block;
+  opacity: calc(var(--k) * (1 - var(--out)));
+  transform: translate3d(0, calc((1 - var(--k)) * 0.42em - var(--out) * 0.3em), 0)
+    rotateX(calc((1 - var(--k)) * -80deg));
+  transform-origin: 50% 100%;
+}
+
+.ya-beat__text {
+  --k: clamp(0, calc((var(--in) - 0.5) * 2), 1);
+  max-width: 27em;
+  margin: 22px 0 0;
+  font: 400 clamp(14px, 1.05vw, 16px) / 1.65 var(--yh-sans);
+  color: rgba(251, 248, 242, 0.82);
+  opacity: calc(var(--k) * (1 - var(--out)));
+}
+
+/* ==========================================================================
+   THE FITTING ROOM
+   ========================================================================== */
+
+.yr {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.yr.is-on {
+  opacity: 1;
+}
+
+.yr.is-on button,
+.yr.is-on a {
+  pointer-events: auto;
+}
+
+.ya--live .ya__pin:has(.yr.is-on) {
+  cursor: grab;
+}
+
+.ya--live .ya__pin.is-held {
+  cursor: grabbing;
+}
+
+.yr__intro {
+  position: absolute;
+  top: calc(80px + 6.5vh);
+  left: var(--yh-gutter);
+  width: min(24vw, 340px);
+}
+
+.yr__title {
+  margin: 0;
+  font: 300 clamp(46px, 5vw, 80px) / 0.98 var(--yh-serif);
+  letter-spacing: -0.015em;
+}
+
+.yr__text {
+  max-width: 21em;
+  margin: 18px 0 0;
+  text-wrap: balance;
+  font: 400 14.5px/1.6 var(--yh-sans);
+  color: rgba(251, 248, 242, 0.8);
+}
+
+.yr__rails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 18px;
+}
+
+.yr__rail {
+  min-height: 44px;
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 242, 0.62);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.yr__rail:hover,
+.yr__rail[aria-pressed="true"] {
+  color: var(--yh-ivory);
+}
+
+.yr__rail[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+}
+
+/* --- swatches: cuttings of each outfit's own cloth --- */
+
+.yr__rack {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 4vh, 38px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.yr__swatch {
+  position: relative;
+  flex: none;
+  width: clamp(48px, 4.4vw, 64px);
+  aspect-ratio: 1;
+  transition: transform 0.5s var(--yh-ease);
+}
+
+.yr__swatch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yr__swatch::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--yh-ivory);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.4s ease, transform 0.5s var(--yh-ease);
+}
+
+.yr__swatch:hover {
+  transform: translateY(-4px);
+}
+
+.yr__swatch[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: none;
+}
+
+.yr__step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: rgba(251, 248, 242, 0.72);
+  transition: color 0.3s ease;
+}
+
+.yr__step:hover {
+  color: var(--yh-ivory);
+}
+
+/* --- what she is wearing, and where to find it --- */
+
+.yr__caption {
+  position: absolute;
+  right: var(--yh-gutter);
+  bottom: clamp(22px, 4vh, 38px);
+  width: min(25vw, 340px);
+  text-align: right;
+}
+
+.yr__name {
+  margin: 0;
+  font: 300 clamp(26px, 2.1vw, 34px) / 1.12 var(--yh-serif);
+  text-wrap: balance;
+  animation: yr-name 0.9s var(--yh-ease) both;
+}
+
+.yr__shop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yh-ivory);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: text-underline-offset 0.3s ease, color 0.3s ease;
+}
+
+.yr__shop:hover,
+.yr__shop:focus-visible {
+  color: #e6c3c4;
+  text-underline-offset: 10px;
+}
+
+@keyframes yr-name {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* --- pins on the garment --- */
+
+.yr__pins {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.35s ease;
+}
+
+.yr.is-changing .yr__pins,
+.yr:not(.is-on) .yr__pins {
+  opacity: 0;
+}
+
+.yr__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.yr__lines polyline {
+  fill: none;
+  stroke: rgba(251, 248, 242, 0.55);
+  stroke-width: 1;
+}
+
+.yr__dot {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  will-change: transform;
+}
+
+.yr__dot::before,
+.yr__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.yr__dot::before {
+  width: 9px;
+  height: 9px;
+  background: var(--yh-ivory);
+  box-shadow: 0 0 0 1px rgba(27, 19, 16, 0.35);
+}
+
+.yr__dot::after {
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--yh-ivory);
+  opacity: 0.85;
+  transition: width 0.4s var(--yh-ease), height 0.4s var(--yh-ease);
+}
+
+.yr__dot:hover::after,
+.yr__dot:focus-visible::after {
+  width: 29px;
+  height: 29px;
+}
+
+.yr__tag {
+  display: none;
+}
+
+.yr__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 400 13px/1.35 var(--yh-sans);
+  color: var(--yh-ivory);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.yr__label > span {
+  display: block;
+  width: max-content;
+  max-width: 15vw;
+}
+
+.yr__pin--left .yr__label > span {
+  max-width: min(15vw, var(--space, 15vw));
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.yr__pin--right .yr__label > span {
+  transform: translate(0, -50%);
+}
+
+/* ---------- narrow and upright screens ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+  .ya-beat {
+    right: var(--yh-gutter);
+    bottom: clamp(26px, 4.6vh, 60px);
+  }
+  .ya-beat__line {
+    font-size: clamp(46px, 13vw, 92px);
+  }
+  .ya-beat__row {
+    display: inline;
+  }
+  .ya-beat__row + .ya-beat__row {
+    margin-left: 0.2em;
+  }
+  .ya-beat__text {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* everything gathers under the podium, within reach of a thumb */
+  .yr__intro {
+    top: auto;
+    right: var(--yh-gutter);
+    bottom: 138px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: auto;
+  }
+  .yr__title {
+    font-size: clamp(31px, 8.4vw, 54px);
+    white-space: nowrap;
+  }
+  .yr__text {
+    display: none;
+  }
+  .yr__rails {
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin: 0;
+  }
+  .yr__rail {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .yr__rack {
+    left: var(--yh-gutter);
+    right: var(--yh-gutter);
+    bottom: 78px;
+    justify-content: space-between;
+    gap: 8px;
+    transform: none;
+  }
+  .yr__swatch {
+    width: min(50px, 13vw);
+  }
+  .yr__step {
+    width: 32px;
+  }
+
+  .yr__caption {
+    left: var(--yh-gutter);
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: auto;
+    text-align: left;
+  }
+  .yr__name {
+    font-size: clamp(20px, 5.2vw, 30px);
+  }
+  .yr__shop {
+    flex: none;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+}
+
+/* no room beside her for the labels (FittingRoom.jsx decides): each pin opens its own */
+.yr:not([data-pins="labels"]) .yr__lines,
+.yr:not([data-pins="labels"]) .yr__label {
+  display: none;
+}
+
+.yr:not([data-pins="labels"]) .yr__tag {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: block;
+  width: max-content;
+  max-width: min(27vw, 190px);
+  padding: 7px 9px;
+  background: rgba(27, 19, 16, 0.82);
+  font: 400 12px/1.3 var(--yh-sans);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.35s var(--yh-ease);
+  pointer-events: none;
+}
+
+.yr__pin--right .yr__tag {
+  left: 40px;
+}
+
+.yr__pin--left .yr__tag {
+  right: 40px;
+}
+
+.yr:not([data-pins="labels"]) .yr__pin.is-open .yr__tag,
+.yr:not([data-pins="labels"]) .yr__dot:focus-visible .yr__tag {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .yr:not([data-pins="labels"]) .yr__dot:hover .yr__tag {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* short, wide screens: keep the words out of her way */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .yr__text {
+    display: none;
+  }
+  .yr__intro {
+    top: 84px;
+  }
+  .yr__title {
+    font-size: 34px;
+  }
+  .ya-beat__line {
+    font-size: 54px;
+  }
+}
+
+/* ==========================================================================
+   Without 3D, or with "reduce motion" on: the same room, in photographs
+   ========================================================================== */
+
+.ya--still .ya__pin {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  padding: calc(80px + var(--yh-space)) var(--yh-gutter) var(--yh-space);
+  background: radial-gradient(60% 46% at 50% 72%, #6b5647 0%, #3a2b23 48%, #1b1310 100%);
+}
+
+.ya--still .ya__beats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--yh-space-sm) var(--yh-gap);
+  margin-bottom: var(--yh-space);
+}
+
+.ya--still .ya-beat {
+  --in: 1;
+  position: static;
+  visibility: visible;
+}
+
+.ya--still .ya-beat__line {
+  font-size: clamp(40px, 4.6vw, 74px);
+}
+
+.ya--still .yr {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: var(--yh-gap);
+}
+
+.ya--still .yr__intro,
+.ya--still .yr__caption,
+.ya--still .yr__rack {
+  position: static;
+  width: auto;
+  transform: none;
+}
+
+.ya--still .yr__still {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: min(76vh, 760px);
+}
+
+/* the pool of light she stands in */
+.ya--still .yr__still::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5%;
+  width: min(100%, 460px);
+  height: 17%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(205, 180, 154, 0.5), rgba(205, 180, 154, 0.2) 55%, transparent);
+}
+
+.ya--still .yr__still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ya--still .yr__still img.is-on {
+  opacity: 1;
+}
+
+.ya--still .yr__intro {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ya--still .yr__rack {
+  grid-column: 2;
+  grid-row: 2;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.ya--still .yr__caption {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ya--still .ya__beats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ya--still .yr {
+    display: block;
+  }
+  .ya--still .yr__still {
+    height: 62vh;
+    margin: 20px 0;
+  }
+  .ya--still .yr__caption {
+    margin-top: 16px;
+  }
+}
+
+/* ==========================================================================
+   The header while it sits over the dark stage
+   ========================================================================== */
+
+.yumi-nav--home,
+.yh-mast {
+  transition-property: transform, opacity, box-shadow, background-color, border-color, color;
+}
+
+html[data-yumi-stage="on"] .yumi-nav--home {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--yh-ivory);
+}
+
+html[data-yumi-stage="on"] .yh-mast {
+  color: var(--yh-ivory);
+  mix-blend-mode: normal;
+}
+
+html[data-yumi-stage="on"] .yh-progress {
+  background: var(--yh-sand);
+}
+
+html[data-yumi-stage="on"] .yumi-nav__count {
+  background: var(--yh-ivory);
+  color: var(--yh-espresso);
+}
+
+/* the chat button steps aside, as it does over the hero */
+html[data-yumi-stage="on"] .yumi-chat:not(:has(.yumi-chat__panel)):not(:focus-within) {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yr__name {
+    animation: none;
+  }
+}

@@ -1,8 +1,9 @@
 .yumi-chat { position: fixed; right: 24px; bottom: 24px; z-index: 40; font-family: Arial, sans-serif; }
-.yumi-chat__launcher { width: 58px; height: 58px; border: 0; border-radius: 50%; background: #465348; box-shadow: 0 8px 24px #2e2a274d; display: grid; place-items: center; cursor: pointer; transition: transform .2s ease; }
-.yumi-chat__launcher:hover { transform: translateY(-2px); }
-.yumi-chat__launcher img { width: 42px; height: 42px; object-fit: contain; border-radius: 50%; background: #fff; }
-.yumi-chat__launcher svg { color: #fff; width: 25px; height: 25px; }
+.yumi-chat__launcher { position: relative; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #2B2623; color: #FBF8F2; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); display: grid; place-items: center; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease; }
+.yumi-chat__launcher:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16); }
+.yumi-chat__launcher svg { color: #FBF8F2; width: 22px; height: 22px; }
+.yumi-chat__tooltip { position: absolute; right: 62px; top: 50%; transform: translateY(-50%) translateX(4px); background: #2B2623; color: #FBF8F2; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; padding: 6px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.yumi-chat__launcher:hover .yumi-chat__tooltip { opacity: 1; transform: translateY(-50%) translateX(0); }
 .yumi-chat__panel { position: absolute; right: 0; bottom: 72px; width: min(380px, calc(100vw - 32px)); height: min(570px, calc(100vh - 110px)); background: #fff; border: 1px solid #e5ded7; border-radius: 20px; box-shadow: 0 16px 48px #2e2a2733; display: flex; flex-direction: column; overflow: hidden; }
 .yumi-chat__header { display: flex; align-items: center; gap: 10px; padding: 15px; background: #f5f1ec; color: #2e2a27; }
 .yumi-chat__logo { width: 42px; height: 42px; object-fit: contain; border-radius: 50%; background: #fff; }
@@ -101,14 +102,23 @@
   text-align: center;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .yumi-chat {
-    right: 16px;
-    bottom: 16px;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .yumi-chat__launcher {
+    width: 48px;
+    height: 48px;
+  }
+
+  .yumi-chat__tooltip {
+    display: none;
   }
 
   .yumi-chat__panel {
-    bottom: 68px;
+    bottom: 64px;
   }
 }
     

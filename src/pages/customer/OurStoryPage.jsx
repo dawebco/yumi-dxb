@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import SectionTitle from "../../components/common/SectionTitle";
+import "../../styles/yumi-home.css";
 
 export default function OurStory() {
   return (
-    <div className="bg-[#FAF8F5] pb-24">
+    <div className="yumi-home pb-24">
       {/* Intro Section: ABOUT YUMI */}
       <section id="about-yumi" className="pt-20 pb-15">
         <div className="max-w-7xl mx-auto px-6">
@@ -193,19 +194,19 @@ export default function OurStory() {
             We want you to touch it, feel it, wear it — and feel that you made the right choice.
           </p>
           
-          <div className="mt-12 mb-12 text-[#B89B72] font-serif text-2xl md:text-3xl leading-relaxed">
+          <div className="mt-12 mb-12 text-[#B89B72] yh-h2 !text-2xl md:!text-3xl leading-relaxed">
             <p>Soft to touch.</p>
             <p>Beautiful to wear.</p>
             <p>Comfortable to live in.</p>
           </div>
 
-          <h3 className="text-3xl font-serif text-[#465348] mb-10">
+          <h3 className="yh-h2 !text-3xl mb-10">
             Yumi — Comfort You Can Feel.
           </h3>
 
           <Link
             to="/shop"
-            className="inline-block px-10 py-4 rounded-full bg-[#465348] text-white hover:bg-[#39443A] transition shadow-lg"
+            className="inline-block px-10 py-4 rounded-full bg-[#465348] text-white text-[11px] uppercase tracking-[0.18em] font-normal hover:bg-[#39443A] transition shadow-lg"
           >
             Explore Our Collection
           </Link>

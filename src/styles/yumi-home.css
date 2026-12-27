@@ -1,0 +1,1653 @@
+/* ==========================================================================
+   YUMI: homepage, header and footer
+   VOICE   a fashion campaign: minimal, cinematic, unhurried
+   IDEA    a magazine read page by page: large photographs shown whole,
+           composed differently on every page (split, line-up, offset pair,
+           wide spread), with quiet type in the whitespace around them
+   COLOUR  warm ivory and cream pages, a champagne band, espresso ink;
+           muted rose only as a small accent
+   TYPE    Cormorant Garamond (headlines, light, sentence case) ·
+           Helvetica Neue / Inter (text, navigation, labels)
+   ========================================================================== */
+
+:root {
+  --yh-ivory: #fbf8f2;
+  --yh-cream: #f4eee4;
+  --yh-champagne: #ebe1d2;
+  --yh-sand: #d9cbb6;
+  --yh-espresso: #3b2b23;
+  --yh-espresso-soft: #6e5d52;
+  --yh-rose: #b48688;
+  --yh-line: rgba(59, 43, 35, 0.14);
+  --yh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* one spacing system for the whole page */
+  --yh-gutter: clamp(20px, 4.4vw, 64px);
+  --yh-gap: clamp(12px, 1.7vw, 24px);
+  --yh-space: clamp(88px, 10vw, 156px);
+  --yh-space-sm: clamp(28px, 3vw, 44px);
+
+  --yh-serif: "Cormorant Garamond", Georgia, serif;
+  --yh-sans: "Helvetica Neue", "Inter", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- base ---------- */
+
+.yumi-home {
+  background: var(--yh-ivory);
+  color: var(--yh-espresso);
+  font-family: var(--yh-sans);
+  overflow-x: clip;
+}
+
+.yumi-home ::selection {
+  background: var(--yh-sand);
+  color: var(--yh-espresso);
+}
+
+.yh-wrap {
+  width: min(100% - 2 * var(--yh-gutter), 1440px);
+  margin-inline: auto;
+}
+
+.yh-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- type ---------- */
+
+/* large editorial headline: light serif, sentence case */
+.yh-h1,
+.yh-h2 {
+  margin: 0;
+  font-family: var(--yh-serif);
+  font-weight: 300;
+  color: var(--yh-espresso);
+  text-wrap: balance;
+}
+
+.yh-h1 {
+  font-size: clamp(44px, 5.4vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.yh-h2 {
+  font-size: clamp(36px, 3.6vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.yh-h1 em,
+.yh-h2 em,
+.yf__label em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* each entry of a LineReveal starts a new line; every letter is its own
+   piece so it can rise on its own beat (Motion.jsx) */
+.yh-line {
+  display: block;
+}
+
+.yh-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.yh-char {
+  display: inline-block;
+}
+
+/* small label above a headline */
+.yh-eyebrow {
+  margin: 0 0 18px;
+  font: 400 11px/1.4 var(--yh-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yh-espresso-soft);
+}
+
+.yh-body {
+  margin: 0;
+  max-width: 34em;
+  font: 400 14.5px/1.75 var(--yh-sans);
+  color: var(--yh-espresso-soft);
+}
+
+.yh-body--lead {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.7;
+  color: var(--yh-espresso);
+}
+
+/* call to action: a quiet underlined label */
+.yh-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yh-espresso);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: color 0.3s ease, text-underline-offset 0.3s ease;
+}
+
+/* two calls to action side by side */
+.yh-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.yh-cta:hover,
+.yh-cta:focus-visible {
+  color: var(--yh-rose);
+  text-underline-offset: 10px;
+}
+
+.yumi-home a:focus-visible,
+.yumi-home button:focus-visible,
+.yumi-home [tabindex]:focus-visible,
+.yumi-nav a:focus-visible,
+.yumi-nav button:focus-visible,
+.yf a:focus-visible,
+.yf button:focus-visible,
+.yf input:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* photographs: the frame takes the photo's own proportions, so the whole
+   picture always shows */
+.yh-fig,
+.yh-spread__panel {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--yh-cream);
+}
+
+.yh-fig img,
+.yh-spread__panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* frame ratio = photo ratio, so nothing is cut */
+}
+
+/* the same photo with depth (photoLens.js), laid over the one being looked at */
+.yh-lens {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.yh-lens.is-on {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   HEADER (site-wide)
+   ========================================================================== */
+
+.yumi-nav {
+  font-variant-numeric: lining-nums;
+  background: rgba(251, 248, 242, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--yh-line);
+  color: var(--yh-espresso);
+  transition: box-shadow 0.4s ease;
+}
+
+.yumi-nav.is-scrolled {
+  box-shadow: 0 8px 26px rgba(59, 43, 35, 0.05);
+}
+
+.yumi-nav__logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--yh-espresso);
+}
+
+.yumi-nav__logo .yumi-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.yumi-nav__links {
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.yumi-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.yumi-nav__link:hover {
+  color: var(--yh-rose);
+}
+
+.yumi-nav__caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: 44px;
+  font-size: 12px;
+}
+
+.yumi-nav__search {
+  min-width: clamp(150px, 14vw, 220px);
+  padding: 8px 0 6px;
+  border-bottom: 1px solid currentColor;
+  text-align: left;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.yumi-nav__search:hover {
+  color: var(--yh-rose);
+}
+
+.yumi-nav__count {
+  position: absolute;
+  top: 5px;
+  right: 3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--yh-espresso);
+  color: var(--yh-ivory);
+  font: 500 9.5px/16px var(--yh-sans);
+  text-align: center;
+}
+
+.yumi-mega {
+  overflow: hidden;
+  background: var(--yh-ivory);
+  color: var(--yh-espresso);
+  border: 1px solid var(--yh-line);
+  box-shadow: 0 24px 60px rgba(59, 43, 35, 0.08);
+}
+
+.yumi-mega__label {
+  margin: 0;
+  font: italic 300 30px/1.1 var(--yh-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--yh-espresso);
+}
+
+.yumi-mega__link {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.yumi-mega__link:hover {
+  color: var(--yh-rose);
+}
+
+/* featured photo shown whole, its label set underneath */
+.yumi-mega__feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start;
+}
+
+.yumi-mega__feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 1536;
+  object-fit: cover;
+  background: var(--yh-cream);
+}
+
+.yumi-mega__feature span {
+  font: 400 11px/1.3 var(--yh-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yh-espresso);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.yumi-pop,
+.yumi-drawer {
+  background: var(--yh-ivory);
+  color: var(--yh-espresso);
+  border: 1px solid var(--yh-line);
+  box-shadow: 0 24px 60px rgba(59, 43, 35, 0.12);
+}
+
+.yumi-drawer {
+  border-width: 0 1px 0 0;
+}
+
+.yumi-pop__title {
+  margin: 0;
+  font: 300 36px/1.05 var(--yh-serif);
+}
+
+.yumi-pop__text {
+  margin: 12px 0 0;
+  font: 400 14px/1.6 var(--yh-sans);
+  color: var(--yh-espresso-soft);
+}
+
+.yumi-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  background: var(--yh-espresso);
+  color: var(--yh-ivory);
+  border: 1px solid var(--yh-espresso);
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.yumi-btn:hover {
+  background: transparent;
+  color: var(--yh-espresso);
+}
+
+.yumi-btn--ghost {
+  background: transparent;
+  color: var(--yh-espresso);
+}
+
+.yumi-btn--ghost:hover {
+  background: var(--yh-espresso);
+  color: var(--yh-ivory);
+}
+
+.yumi-drawer__link {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 4px;
+  font: 400 12px/1 var(--yh-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.yumi-drawer__link--sub {
+  min-height: 40px;
+  font-size: 11.5px;
+  color: var(--yh-espresso-soft);
+}
+
+/* ---------- header on the homepage ---------- */
+
+.yumi-nav--home {
+  margin-bottom: calc(-5rem - 1px); /* header height + hairline: hero sits flush */
+  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* the large wordmark (.yh-mast) stands in for the header's own logo here;
+   the real link stays underneath for clicks and keyboard focus */
+.yumi-nav--home .yumi-nav__logo {
+  opacity: 0;
+}
+
+html:not([data-yumi-hero="out"]) .yumi-nav--home {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.yumi-chat {
+  transition: opacity 0.6s ease, transform 0.6s var(--yh-ease);
+}
+
+html[data-yumi-hero="in"] .yumi-chat:not(:has(.yumi-chat__panel)):not(:focus-within) {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+/* reading progress: a hairline across the top of the screen */
+.yh-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: 1px;
+  background: var(--yh-espresso);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   OPENING CURTAIN (HomeIntro.jsx): the logo draws itself in ink, then five
+   shutters lift to reveal the hero. Once per visit.
+   ========================================================================== */
+
+.yh-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.yh-intro__shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--i) * 20%);
+  width: calc(20% + 1px);
+  background: var(--yh-ivory);
+  transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1) calc(var(--i) * 0.07s);
+}
+
+.yh-intro.is-lift .yh-intro__shutter {
+  transform: translateY(-101%);
+}
+
+.yh-intro__mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  color: var(--yh-espresso);
+  transition: opacity 0.4s ease, transform 0.7s var(--yh-ease);
+}
+
+.yh-intro.is-lift .yh-intro__mark {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+.yh-intro__logo {
+  display: block;
+  width: min(54vw, 250px);
+  height: auto;
+  overflow: visible;
+}
+
+.yh-intro__logo path {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.yh-intro__hanger {
+  animation: yh-draw 1s 0.1s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    yh-ink 0.55s 1.05s ease forwards;
+}
+
+.yh-intro__word {
+  animation: yh-draw 1.15s 0.45s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    yh-ink 0.55s 1.35s ease forwards;
+}
+
+.yh-intro__rule {
+  width: 0;
+  height: 1px;
+  background: var(--yh-espresso);
+  animation: yh-rule 1.4s 0.3s var(--yh-ease) forwards;
+}
+
+.yh-intro__tag {
+  padding-left: 0.22em;
+  font: 400 10.5px/1 var(--yh-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--yh-espresso-soft);
+  opacity: 0;
+  animation: yh-fade 0.9s 1.1s ease forwards;
+}
+
+@keyframes yh-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes yh-ink {
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
+@keyframes yh-rule {
+  to {
+    width: 120px;
+  }
+}
+
+/* ==========================================================================
+   1. HERO: the campaign photograph + the wordmark
+   ========================================================================== */
+
+.yh-hero {
+  position: relative;
+  height: max(100vh, 520px);
+  height: max(100svh, 520px);
+  overflow: hidden;
+  background: #b8b1a8;
+  isolation: isolate;
+}
+
+.yh-hero__stage {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.yh-hero__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  animation: yh-fade 1.8s ease both;
+}
+
+/* the same photograph in 3D (HeroSilk.jsx), laid exactly over it */
+.yh-hero__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.yh-hero__canvas.is-ready {
+  opacity: 1;
+}
+
+/* The photo is anchored at its foot, so a wide window only loses bare wall
+   above the models. Very wide ones give up a little rock to keep their heads. */
+@media (min-aspect-ratio: 216/100) {
+  .yh-hero__img {
+    object-position: 50% 90%;
+  }
+}
+
+@media (min-aspect-ratio: 23/10) {
+  .yh-hero__img {
+    object-position: 50% 80%;
+  }
+}
+
+@media (min-aspect-ratio: 5/2) {
+  .yh-hero__img {
+    object-position: 50% 70%;
+  }
+}
+
+/* tall screens: the photo is framed on the two models, head to toe, and its
+   plain wall carries on up to the top of the screen (HomeHero.jsx keeps the
+   wordmark on that wall) */
+@media (max-aspect-ratio: 1/1) {
+  .yh-hero__stage {
+    background: linear-gradient(#948a83, #a0968f 24%, #a69c94 40%);
+  }
+  .yh-hero__img {
+    top: auto;
+    bottom: 0;
+    height: min(100%, 164vw);
+    object-position: 52% 100%;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%);
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+}
+
+/* fixed wordmark: large in the hero, then the header logo (HomeHero.jsx) */
+.yh-mast {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  height: 240px;
+  color: var(--yh-espresso);
+  transform-origin: 0 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+/* written on from left to right; floats a few pixels with the pointer */
+.yh-mast__in {
+  height: 100%;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 0.9s var(--yh-ease);
+  animation: yh-write 1.8s 0.25s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* while the opening curtain plays, the hero waits */
+html[data-yumi-intro="playing"] .yh-hero__img,
+html[data-yumi-intro="playing"] .yh-mast__in {
+  animation-play-state: paused;
+}
+
+.yh-mast .yumi-logo {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+@keyframes yh-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes yh-write {
+  from {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+/* ==========================================================================
+   2. OUR STORY: split page, text left, photograph right (to the edge)
+   ========================================================================== */
+
+.yh-story {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  align-items: center;
+  column-gap: var(--yh-gap);
+  padding: var(--yh-space) 0 var(--yh-space) var(--yh-gutter);
+  background: var(--yh-ivory);
+}
+
+.yh-story__text {
+  max-width: 560px;
+  padding-right: var(--yh-gutter);
+}
+
+.yh-story__body {
+  margin-top: var(--yh-space-sm);
+}
+
+.yh-story__text .yh-cta {
+  margin-top: 22px;
+}
+
+/* ==========================================================================
+   A woven satin label across the page (HomeMarquee.jsx)
+   ========================================================================== */
+
+.yh-label {
+  position: relative;
+  height: clamp(170px, 19vw, 300px);
+  overflow: hidden;
+  background: var(--yh-cream);
+}
+
+.yh-label__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.yh-label.is-live .yh-label__canvas {
+  opacity: 1;
+}
+
+/* the words themselves, for screen readers and for browsers without 3D */
+.yh-label__words {
+  position: absolute;
+  top: 50%;
+  left: var(--yh-gutter);
+  right: var(--yh-gutter);
+  margin: 0;
+  transform: translateY(-50%);
+  font: italic 300 clamp(24px, 3vw, 46px) / 1.3 var(--yh-serif);
+  text-align: center;
+  color: var(--yh-espresso);
+  transition: opacity 0.4s ease;
+}
+
+.yh-label.is-live .yh-label__words {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   4. COLLECTIONS: each page composed differently
+   ========================================================================== */
+
+/* the line-up follows straight on from the label band */
+.yh-collections {
+  background: var(--yh-ivory);
+}
+
+/* --- spreads: photos side by side at one height (Spread.jsx) --- */
+
+.yh-spread {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 2px;
+}
+
+/* --- Co-ord sets: the line-up, full width --- */
+
+.yh-lineup__caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--yh-gap);
+  padding: var(--yh-space-sm) var(--yh-gutter) 0;
+}
+
+.yh-lineup__caption .yh-eyebrow {
+  grid-column: 1;
+}
+
+.yh-lineup__caption .yh-h2 {
+  grid-column: 1;
+}
+
+.yh-lineup__caption > div:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+/* --- asymmetric pair: a large photo to one edge, a smaller one set in --- */
+
+.yh-pair {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: var(--yh-gap);
+  padding-top: var(--yh-space);
+}
+
+.yh-pair__text .yh-cta {
+  margin-top: 14px;
+}
+
+.yh-pair--left {
+  padding-right: var(--yh-gutter);
+}
+
+.yh-pair--left .yh-pair__large {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+}
+
+.yh-pair--left .yh-pair__text {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+  padding-top: clamp(12px, 3vw, 48px);
+}
+
+.yh-pair--left .yh-pair__small {
+  grid-column: 8 / span 3; /* left edge aligned with the words above */
+  grid-row: 2;
+  align-self: end;
+}
+
+.yh-pair--right {
+  padding-left: var(--yh-gutter);
+}
+
+.yh-pair--right .yh-pair__large {
+  grid-column: 7 / span 6;
+  grid-row: 1 / span 2;
+}
+
+.yh-pair--right .yh-pair__text {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  padding-top: clamp(12px, 3vw, 48px);
+}
+
+.yh-pair--right .yh-pair__small {
+  grid-column: 1 / span 4; /* left edge aligned with the words above */
+  grid-row: 2;
+  align-self: end;
+}
+
+/* --- offset spread: title to the left, a wide spread running to the edge --- */
+
+.yh-offset {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--yh-gap);
+  align-items: start;
+  padding: var(--yh-space) 0 0 var(--yh-gutter);
+}
+
+.yh-offset__text {
+  grid-column: 1 / span 3;
+  padding-top: clamp(12px, 3vw, 48px);
+}
+
+.yh-offset__text .yh-cta {
+  margin-top: 14px;
+}
+
+.yh-offset__spread {
+  grid-column: 4 / -1;
+}
+
+/* ==========================================================================
+   5. MOST LOVED: large portrait product photos, edge to edge in a row
+   ========================================================================== */
+
+.yh-products {
+  position: relative;
+  padding-block: var(--yh-space);
+  background: var(--yh-ivory);
+  overflow: clip;
+}
+
+/* silk that uncovers the row the first time it is seen (SilkSweep.jsx) */
+.yh-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.yh-products__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--yh-gap);
+  margin-bottom: var(--yh-space-sm);
+}
+
+.yh-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 2px;
+}
+
+.yh-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* a tall 2:3 print: product shots keep their full height; only the plain
+   backdrop at the sides of wider shots can fall outside */
+.yh-card__media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--yh-cream);
+  overflow: hidden;
+}
+
+.yh-card__imglink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.yh-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: opacity 0.7s ease;
+}
+
+.yh-card__img--alt {
+  opacity: 0;
+}
+
+.yh-card:hover .yh-card__img--alt {
+  opacity: 1;
+}
+
+.yh-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 5px 7px;
+  background: var(--yh-ivory);
+  color: var(--yh-rose);
+  font: 500 10.5px/1 var(--yh-sans);
+  letter-spacing: 0.06em;
+}
+
+.yh-card__wish {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--yh-espresso);
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.4s ease, color 0.3s ease;
+}
+
+.yh-card__wish svg {
+  stroke-width: 1.4;
+}
+
+.yh-card__wish.is-on {
+  opacity: 1;
+  color: var(--yh-rose);
+}
+
+.yh-card__wish.is-on svg {
+  fill: currentColor;
+}
+
+.yh-card:hover .yh-card__wish,
+.yh-card:focus-within .yh-card__wish {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .yh-card__wish {
+    opacity: 1;
+  }
+}
+
+.yh-card__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 10px;
+  padding: 12px 10px 0;
+}
+
+.yh-card__name {
+  grid-column: 1;
+  font: 400 11.5px/1.45 var(--yh-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--yh-espresso);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yh-card__name:hover {
+  color: var(--yh-rose);
+}
+
+.yh-card__plus {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  margin: -8px -8px 0 0;
+  font: 300 20px/1 var(--yh-sans);
+  color: var(--yh-espresso);
+  transition: color 0.3s ease;
+}
+
+.yh-card__plus:hover {
+  color: var(--yh-rose);
+}
+
+.yh-card__plus.is-added {
+  font: 400 10.5px/1 var(--yh-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yh-card__price {
+  grid-column: 1;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 4px 0 0;
+  font: 400 12.5px/1.4 var(--yh-sans);
+  color: var(--yh-espresso);
+  white-space: nowrap;
+}
+
+.yh-card__now {
+  color: var(--yh-rose);
+}
+
+.yh-card__was {
+  color: var(--yh-espresso-soft);
+}
+
+.yh-card--ghost .yh-card__media {
+  animation: yh-ghost 1.8s ease-in-out infinite;
+}
+
+.yh-card__ghost-line {
+  height: 9px;
+  width: 60%;
+  margin: 14px 10px 0;
+  background: var(--yh-cream);
+  animation: yh-ghost 1.8s ease-in-out infinite;
+}
+
+.yh-card__ghost-line--short {
+  width: 28%;
+  margin-top: 8px;
+}
+
+@keyframes yh-ghost {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ==========================================================================
+   6. CAMPAIGN: a magazine cover. Three photographs as one cinematic picture,
+   the headline standing on the wall behind the models (HomeCampaign.jsx)
+   ========================================================================== */
+
+.yh-campaign {
+  padding-top: var(--yh-space);
+  background: var(--yh-ivory);
+}
+
+.yh-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.yh-cover__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.yh-cover__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.yh-cover__photos--front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.yh-cover__title {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.06em 0 0.24em;
+  font: 300 14vw/1 var(--yh-serif);
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  /* ivory on the two warm walls, espresso where the third wall is pale */
+  background: linear-gradient(90deg, var(--yh-ivory) 66.66%, var(--yh-espresso) 66.66%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: transform;
+}
+
+.yh-campaign__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--yh-gap);
+  padding: 18px var(--yh-gutter) 26px;
+}
+
+/* ==========================================================================
+   7. RECENTLY VIEWED
+   ========================================================================== */
+
+.yh-recent {
+  background: var(--yh-ivory);
+  padding-block: var(--yh-space);
+  border-top: 1px solid var(--yh-line);
+}
+
+.yh-recent__title {
+  margin: 0;
+  font: 300 clamp(28px, 2.6vw, 38px) / 1.1 var(--yh-serif);
+  color: var(--yh-espresso);
+}
+
+.yh-grid--recent {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: var(--yh-space-sm);
+}
+
+/* ==========================================================================
+   FOOTER (site-wide)
+   ========================================================================== */
+
+.yf {
+  background: var(--yh-cream);
+  color: var(--yh-espresso);
+  font-family: var(--yh-sans);
+  font-variant-numeric: lining-nums;
+}
+
+.yf__news {
+  padding: var(--yh-space) var(--yh-gutter) calc(var(--yh-space) * 0.72);
+  background: var(--yh-champagne);
+  text-align: center;
+}
+
+.yf__script {
+  margin: 0 0 16px;
+  font: 400 11px/1.4 var(--yh-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yh-espresso-soft);
+}
+
+.yf__form {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.yf__label {
+  display: block;
+  font: 300 clamp(36px, 4.4vw, 64px) / 1.05 var(--yh-serif);
+  letter-spacing: -0.01em;
+}
+
+.yf__hint {
+  margin: 14px 0 30px;
+  font: 400 14px/1.6 var(--yh-sans);
+  color: var(--yh-espresso-soft);
+}
+
+.yf__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--yh-espresso);
+}
+
+.yf__field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 2px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--yh-espresso);
+  font: 400 16px var(--yh-sans);
+}
+
+.yf__field input::placeholder {
+  color: rgba(59, 43, 35, 0.45);
+}
+
+.yf__field button {
+  min-height: 48px;
+  padding: 0 2px;
+  background: transparent;
+  color: var(--yh-espresso);
+  font: 400 11.5px/1 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.yf__field button:hover {
+  color: var(--yh-rose);
+}
+
+.yf__field button:disabled {
+  opacity: 0.6;
+}
+
+.yf__status {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  font: 400 13px/1.4 var(--yh-sans);
+  color: var(--yh-espresso-soft);
+}
+
+.yf__status.is-error {
+  color: var(--yh-rose);
+}
+
+.yf__inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(56px, 6vw, 88px) 24px 0;
+}
+
+@media (min-width: 768px) {
+  .yf__inner {
+    padding-inline: 48px;
+  }
+}
+
+.yf__top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(48px, 6vw, 120px);
+}
+
+.yf__logo-link {
+  display: inline-block;
+  color: var(--yh-espresso);
+}
+
+.yf__logo {
+  display: block;
+  width: 104px;
+  height: auto;
+}
+
+.yf__about {
+  max-width: 22em;
+  margin: 24px 0 0;
+  font: italic 300 21px/1.45 var(--yh-serif);
+  color: var(--yh-espresso-soft);
+}
+
+.yf__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.yf__cols h3 {
+  margin: 0 0 16px;
+  font: 400 11px/1 var(--yh-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yh-espresso-soft);
+}
+
+.yf__cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.yf__cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  font: 400 13.5px/1.4 var(--yh-sans);
+  color: var(--yh-espresso);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.yf__cols a:hover {
+  color: var(--yh-rose);
+}
+
+.yf__marquee {
+  margin-top: clamp(48px, 5vw, 72px);
+  width: 100%;
+  overflow: hidden;
+  background: #3E2C23;
+  color: #F8F4EE;
+  padding: 15px 0;
+}
+
+.yf__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: yf-marquee 34s linear infinite;
+}
+
+.yf__marquee:hover .yf__marquee-track {
+  animation-play-state: paused;
+}
+
+.yf__marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  white-space: nowrap;
+  font: 400 11px/1.4 var(--yh-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .yf__marquee-group {
+    gap: 48px;
+    padding-right: 48px;
+  }
+}
+
+.yf__marquee-group a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.yf__marquee-group a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.yf__marquee-group .yf__dot {
+  opacity: 0.55;
+}
+
+@keyframes yf-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.yf__copy {
+  padding: 20px 24px;
+  text-align: center;
+  font: 400 12.5px/1.5 var(--yh-sans);
+  color: var(--yh-espresso-soft);
+}
+
+.yf__copy p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE: below 900px every page is recomposed for a narrow screen
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .yf__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yh-grid--recent {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  /* story: the sisters first, full width; the words below */
+  .yh-story {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 0 var(--yh-space);
+  }
+  .yh-story__image {
+    grid-row: 1;
+  }
+  .yh-story__text {
+    grid-row: 2;
+    max-width: none;
+    padding: var(--yh-space-sm) var(--yh-gutter) 0;
+  }
+
+  /* pairs: large photo full width, then the words, then the small photo
+     set in from one side */
+  .yh-pair,
+  .yh-pair--left,
+  .yh-pair--right {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto;
+    padding: var(--yh-space) 0 0;
+  }
+  .yh-pair .yh-pair__large,
+  .yh-pair--left .yh-pair__large,
+  .yh-pair--right .yh-pair__large {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .yh-pair .yh-pair__text,
+  .yh-pair--left .yh-pair__text,
+  .yh-pair--right .yh-pair__text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: var(--yh-space-sm) var(--yh-gutter) 0;
+  }
+  .yh-pair--left .yh-pair__small {
+    grid-column: 3 / -1;
+    grid-row: 3;
+    margin: var(--yh-space-sm) var(--yh-gutter) 0 0;
+  }
+  .yh-pair--right .yh-pair__small {
+    grid-column: 1 / span 4;
+    grid-row: 3;
+    margin: var(--yh-space-sm) 0 0 var(--yh-gutter);
+  }
+
+  /* offset spread: words first, then the photos */
+  .yh-offset {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--yh-space) 0 0;
+  }
+  .yh-offset__text {
+    grid-column: 1;
+    padding: 0 var(--yh-gutter) var(--yh-space-sm);
+  }
+  .yh-offset__spread {
+    grid-column: 1;
+  }
+
+  /* product prints: a sideways strip of large photos */
+  .yh-grid {
+    display: flex;
+    gap: 2px;
+    margin-inline: calc(-1 * var(--yh-gutter));
+    padding-inline: var(--yh-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--yh-gutter);
+    scrollbar-width: none;
+  }
+  .yh-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .yh-grid > .yh-card {
+    flex: 0 0 min(64vw, 360px);
+    scroll-snap-align: start;
+  }
+  .yh-grid--recent > .yh-card {
+    flex-basis: min(42vw, 240px);
+  }
+}
+
+/* spreads on narrow screens: recomposed, never squeezed */
+@media (max-width: 760px) {
+  /* lead: the lead photo alone, full width */
+  .yh-spread--lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yh-spread--lead .yh-spread__panel:not(.is-lead) {
+    display: none;
+  }
+
+  /* swipe: a sideways strip, one large photo at a time */
+  .yh-spread--swipe {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .yh-spread--swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .yh-spread--swipe .yh-spread__panel {
+    flex: 0 0 min(58vw, 300px);
+    scroll-snap-align: start;
+  }
+
+  /* stack: the first photo full width, the next set in from the right */
+  .yh-spread--stack {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--yh-space-sm) 0;
+  }
+  .yh-spread--stack .yh-spread__panel:first-child {
+    grid-column: 1 / -1;
+  }
+  .yh-spread--stack .yh-spread__panel:nth-child(2) {
+    grid-column: 3 / -1;
+    margin-right: var(--yh-gutter);
+  }
+
+  .yh-cover__photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yh-cover__photos img:not(.is-lead) {
+    display: none;
+  }
+  .yh-cover__title {
+    top: 2%;
+    font-size: 25vw;
+    line-height: 0.84;
+    background: none;
+    color: var(--yh-ivory);
+  }
+  .yh-cover__title span {
+    display: block;
+  }
+  .yh-cover__title span:first-child {
+    text-align: left;
+    padding-left: 10px;
+  }
+  .yh-cover__title span:last-child {
+    text-align: right;
+    padding-right: 12px;
+  }
+
+  .yh-lineup__caption {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yh-lineup__caption > div:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .yh-products__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yf__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yf__cols > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .yf__service {
+    flex-direction: column;
+    align-items: center;
+  }
+  .yf__service li + li::before {
+    content: none;
+  }
+  .yf__legal {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 24px 0 80px;
+  }
+  .yf__legal-links,
+  .yf__sign {
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yh-hero__img,
+  .yh-mast__in,
+  .yh-card--ghost .yh-card__media,
+  .yh-card__ghost-line {
+    animation: none !important;
+  }
+  .yh-card__img,
+  .yh-cta,
+  .yumi-nav--home,
+  .yumi-chat {
+    transition: none !important;
+  }
+}
+
+/* prices, counts and phone numbers in lining figures (every "font"
+   shorthand resets this, hence the blanket rule) */
+.yumi-home *,
+.yumi-nav *,
+.yf * {
+  font-variant-numeric: lining-nums !important;
+}

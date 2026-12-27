@@ -5,16 +5,26 @@ import { useCart } from "../../context/CartContext";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   FiSearch,
-  FiHeart,
   FiShoppingBag,
-  FiUser,
   FiMenu,
   FiChevronDown,
   FiX,
 } from "react-icons/fi";
 import AnnouncementBar from "./AnnouncementBar";
 import SearchBar from "./SearchBar";
+import YumiLogo from "../home/YumiLogo";
 import featuredCollection from "../../assets/images/collections/featured-collection.png";
+import "../../styles/yumi-home.css";
+
+const SHOP_LINKS = [
+  { to: "/catalog", label: "All Products" },
+  { to: "/nightwear", label: "Nightwear" },
+  { to: "/abayas", label: "Abayas" },
+  { to: "/kaftans", label: "Kaftans" },
+  { to: "/coord-sets", label: "Co-ord Sets" },
+  { to: "/new-arrivals", label: "New Arrivals" },
+  { to: "/best-sellers", label: "Best Sellers" },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -72,172 +82,127 @@ export default function Navbar() {
 
   return (
     <>
-      <AnnouncementBar />
+      {/* Home opens on the campaign photograph alone, so the announcement bar
+          is left off there; its WhatsApp and Instagram links live in the footer. */}
+      {!isHome && <AnnouncementBar />}
 
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isHome
-            ? scrolled
-              ? "bg-white/95 backdrop-blur-xl border-b border-neutral-200 shadow-sm text-neutral-900 -mb-20"
-              : "bg-gradient-to-b from-black/60 via-black/20 to-transparent border-b border-transparent shadow-none text-white -mb-20"
-            : "bg-white/95 backdrop-blur-xl border-b border-neutral-200 shadow-sm text-neutral-900"
-        }`}
+        className={`yumi-nav ${isHome ? "yumi-nav--home" : ""} ${
+          scrolled ? "is-scrolled" : ""
+        } sticky top-0 z-50`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="h-20 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3 group">
-              <span className="font-editorial text-2xl sm:text-3xl tracking-[0.25em] uppercase font-medium">
-                YUMI
-              </span>
-              <span className="text-[10px] tracking-[0.2em] uppercase opacity-70 hidden sm:inline-block border-l border-current pl-3">
-                DXB FASHION
-              </span>
-            </Link>
+          <div className="h-20 flex items-center justify-between gap-6">
+            <div className="flex items-center gap-12">
+              <Link to="/" className="yumi-nav__logo" aria-label="YUMI DXB Fashion, home">
+                <YumiLogo variant="word" decorative />
+              </Link>
 
-            <nav className="hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium">
-              <div
-                className="relative"
-                ref={shopMenuRef}
-                onMouseEnter={() => setShopOpen(true)}
-                onMouseLeave={() => setShopOpen(false)}
-              >
-                <div className="flex items-center gap-1">
-                  <Link
-                    to="/catalog"
-                    onClick={() => setShopOpen(false)}
-                    className="relative group transition-opacity hover:opacity-75 uppercase"
-                  >
-                    SHOP
-                    <span className="absolute left-0 -bottom-1 w-0 h-[1.5px] bg-current transition-all duration-300 group-hover:w-full" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setShopOpen((prev) => !prev)}
-                    className="p-1 hover:opacity-75 transition"
-                    aria-label="Toggle Shop Collections"
-                    aria-expanded={shopOpen}
-                  >
-                    <FiChevronDown
-                      className={`transition duration-300 ${shopOpen ? "rotate-180" : ""}`}
-                    />
-                  </button>
-                </div>
-
-                {shopOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 top-20 bg-black/20 z-40"
+              <nav className="yumi-nav__links hidden lg:flex items-center gap-8" aria-label="Main">
+                <div
+                  className="relative"
+                  ref={shopMenuRef}
+                  onMouseEnter={() => setShopOpen(true)}
+                  onMouseLeave={() => setShopOpen(false)}
+                >
+                  <div className="flex items-center">
+                    <Link
+                      to="/catalog"
                       onClick={() => setShopOpen(false)}
-                    />
-                    <div className="absolute left-1/2 -translate-x-1/2 top-9 w-[760px] max-w-[calc(100vw-2rem)] bg-white text-[#2E2A27] rounded-3xl shadow-2xl border border-[#ECE8E3] overflow-hidden z-50">
-                      <div className="grid grid-cols-2">
-                        <div className="p-10">
-                          <p className="uppercase tracking-[4px] text-xs text-[#8A8178] mb-6">
-                            Shop Collections
-                          </p>
-                          <div className="space-y-4">
-                            {[
-                              { to: "/catalog", label: "All Products" },
-                              { to: "/nightwear", label: "Nightwear" },
-                              { to: "/abayas", label: "Abayas" },
-                              { to: "/kaftans", label: "Kaftans" },
-                              { to: "/coord-sets", label: "Co-ord Sets" },
-                              { to: "/new-arrivals", label: "New Arrivals" },
-                              { to: "/best-sellers", label: "Best Sellers" },
-                            ].map((item) => (
-                              <Link
-                                key={item.to}
-                                to={item.to}
-                                onClick={() => setShopOpen(false)}
-                                className="block hover:text-[#C3A274] transition"
-                              >
-                                {item.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
+                      className="yumi-nav__link"
+                    >
+                      Shop
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setShopOpen((prev) => !prev)}
+                      className="yumi-nav__caret"
+                      aria-label="Toggle Shop Collections"
+                      aria-expanded={shopOpen}
+                    >
+                      <FiChevronDown
+                        className={`transition duration-300 ${shopOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  </div>
 
-                        <div className="bg-[#F8F5F1] p-8">
-                          <img
-                            src={featuredCollection}
-                            alt="Featured Collection"
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-[220px] object-cover object-top rounded-2xl"
-                          />
-                          <h3 className="text-3xl font-serif mt-5 text-[#2E2A27]">
-                            Featured Collection
-                          </h3>
-                          <p className="mt-3 text-[#6F6A65] leading-7 normal-case tracking-normal font-normal">
-                            Discover timeless silhouettes designed with comfort, elegance and everyday luxury in mind.
-                          </p>
+                  {shopOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 top-20 bg-[#3b2b23]/10 z-40"
+                        onClick={() => setShopOpen(false)}
+                      />
+                      <div className="yumi-mega absolute left-0 top-12 w-[720px] max-w-[calc(100vw-2rem)] z-50">
+                        <div className="grid grid-cols-2">
+                          <div className="p-10">
+                            <p className="yumi-mega__label">Shop collections</p>
+                            <div className="mt-7 grid gap-1">
+                              {SHOP_LINKS.map((item) => (
+                                <Link
+                                  key={item.to}
+                                  to={item.to}
+                                  onClick={() => setShopOpen(false)}
+                                  className="yumi-mega__link"
+                                >
+                                  {item.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+
                           <Link
                             to="/catalog"
                             onClick={() => setShopOpen(false)}
-                            className="inline-block mt-5 text-[#465348] font-medium hover:text-[#C3A274]"
+                            className="yumi-mega__feature"
                           >
-                            Explore Collection →
+                            <img
+                              src={featuredCollection}
+                              alt="Featured collection"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span>Featured collection</span>
                           </Link>
                         </div>
                       </div>
-                    </div>
-                  </>
-                )}
-              </div>
+                    </>
+                  )}
+                </div>
 
-              <Link to="/about-us" className="relative group">
-                About Us
-                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#C3A274] transition-all duration-300 group-hover:w-full" />
-              </Link>
+                <Link to="/about-us" className="yumi-nav__link">
+                  About Us
+                </Link>
 
-              <Link to="/contact" className="relative group">
-                Contact Us
-                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#C3A274] transition-all duration-300 group-hover:w-full" />
-              </Link>
-            </nav>
+                <Link to="/contact" className="yumi-nav__link">
+                  Contact Us
+                </Link>
+              </nav>
+            </div>
 
-            {/* Desktop Right Icons */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* Desktop: words, not icons */}
+            <div className="yumi-nav__links hidden lg:flex items-center gap-8">
               <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:text-[#C3A274] transition text-xl"
-                aria-label="Search"
+                className="yumi-nav__search"
               >
-                <FiSearch />
+                Search
               </button>
 
               <button
+                type="button"
                 onClick={() => setAccountOpen(true)}
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:text-[#C3A274] transition text-xl"
-                aria-label="Account"
+                className="yumi-nav__link"
               >
-                <FiUser />
+                {user ? "Account" : "Log in"}
               </button>
 
-              <Link
-                to="/wishlist"
-                className="relative w-11 h-11 flex items-center justify-center rounded-full hover:text-[#C3A274] transition text-xl"
-                aria-label="Wishlist"
-              >
-                <FiHeart />
-                {wishlistCount > 0 && (
-                  <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#465348] text-white text-[10px] flex items-center justify-center">
-                    {wishlistCount}
-                  </span>
-                )}
+              <Link to="/wishlist" className="yumi-nav__link">
+                Wishlist{wishlistCount > 0 ? ` (${wishlistCount})` : ""}
               </Link>
 
-              <Link
-                to="/cart"
-                className="relative w-11 h-11 flex items-center justify-center rounded-full hover:text-[#C3A274] transition text-xl"
-                aria-label="Shopping Bag"
-              >
-                <FiShoppingBag />
-                {totalItems > 0 && (
-                  <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#465348] text-white text-[10px] flex items-center justify-center">
-                    {totalItems}
-                  </span>
-                )}
+              <Link to="/cart" className="yumi-nav__link">
+                Bag ({totalItems})
               </Link>
             </div>
 
@@ -245,31 +210,29 @@ export default function Navbar() {
             <div className="flex lg:hidden items-center gap-1">
               <button
                 onClick={() => setSearchOpen(true)}
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:opacity-75 transition"
+                className="w-11 h-11 flex items-center justify-center hover:opacity-60 transition"
                 aria-label="Search"
               >
-                <FiSearch size={20} />
+                <FiSearch size={19} strokeWidth={1.5} />
               </button>
 
               <Link
                 to="/cart"
-                className="relative w-11 h-11 flex items-center justify-center rounded-full hover:opacity-75 transition"
+                className="relative w-11 h-11 flex items-center justify-center hover:opacity-60 transition"
                 aria-label="Shopping Bag"
               >
-                <FiShoppingBag size={20} />
+                <FiShoppingBag size={19} strokeWidth={1.5} />
                 {totalItems > 0 && (
-                  <span className="absolute top-1.5 right-1 w-4 h-4 rounded-full bg-[#465348] text-white text-[10px] flex items-center justify-center">
-                    {totalItems}
-                  </span>
+                  <span className="yumi-nav__count">{totalItems}</span>
                 )}
               </Link>
 
               <button
                 onClick={() => setMobileOpen(true)}
-                className="w-11 h-11 flex items-center justify-center rounded-full"
+                className="w-11 h-11 flex items-center justify-center"
                 aria-label="Open menu"
               >
-                <FiMenu size={24} />
+                <FiMenu size={22} strokeWidth={1.5} />
               </button>
             </div>
           </div>
@@ -282,28 +245,28 @@ export default function Navbar() {
       {accountOpen && (
         <div className="fixed inset-0 z-[999]">
           <div
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#3b2b23]/30 backdrop-blur-sm"
             onClick={() => setAccountOpen(false)}
           />
-          <div className="absolute right-4 sm:right-8 top-20 sm:top-28 w-[calc(100%-2rem)] sm:w-80 max-w-sm bg-white rounded-3xl shadow-2xl p-6 sm:p-8 z-10">
+          <div className="yumi-pop absolute right-4 sm:right-8 top-20 sm:top-24 w-[calc(100%-2rem)] sm:w-80 max-w-sm p-6 sm:p-8 z-10">
             <button
               onClick={() => setAccountOpen(false)}
-              className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center text-neutral-400 hover:text-neutral-700 transition"
+              className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center opacity-60 hover:opacity-100 transition"
               aria-label="Close"
             >
-              <FiX size={20} />
+              <FiX size={18} />
             </button>
 
             {user ? (
               <>
-                <h2 className="text-3xl font-serif text-[#2E2A27]">Welcome</h2>
-                <p className="mt-3 text-[#777] break-words">
+                <h2 className="yumi-pop__title">Welcome</h2>
+                <p className="yumi-pop__text break-words">
                   {user.displayName || user.email}
                 </p>
                 <Link
                   to="/profile"
                   onClick={() => setAccountOpen(false)}
-                  className="flex items-center justify-center mt-8 w-full min-h-[44px] py-3 rounded-full border border-[#2E2A27] hover:bg-[#2E2A27] hover:text-white transition font-medium"
+                  className="yumi-btn yumi-btn--ghost mt-8"
                 >
                   My Profile
                 </Link>
@@ -313,26 +276,26 @@ export default function Navbar() {
                     setAccountOpen(false);
                     navigate("/login", { replace: true });
                   }}
-                  className="block mt-4 w-full min-h-[44px] py-3 rounded-full bg-[#465348] text-white hover:bg-[#39443A] transition font-medium"
+                  className="yumi-btn mt-3"
                 >
                   Logout
                 </button>
               </>
             ) : (
               <>
-                <h2 className="text-3xl font-serif text-[#2E2A27]">Welcome</h2>
-                <p className="mt-2 text-[#777]">Login to access your account.</p>
+                <h2 className="yumi-pop__title">Welcome</h2>
+                <p className="yumi-pop__text">Login to access your account.</p>
                 <Link
                   to="/login"
                   onClick={() => setAccountOpen(false)}
-                  className="flex items-center justify-center mt-8 w-full min-h-[44px] py-3 rounded-full bg-[#465348] text-white hover:bg-[#39443A] transition font-medium"
+                  className="yumi-btn mt-8"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setAccountOpen(false)}
-                  className="flex items-center justify-center mt-4 w-full min-h-[44px] py-3 rounded-full border border-[#2E2A27] hover:bg-[#2E2A27] hover:text-white transition font-medium"
+                  className="yumi-btn yumi-btn--ghost mt-3"
                 >
                   Create Account
                 </Link>
@@ -346,27 +309,23 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[999] lg:hidden">
           <div
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-[#3b2b23]/30"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute left-0 top-0 h-full w-[85vw] max-w-xs bg-white shadow-2xl overflow-y-auto flex flex-col">
-            <div className="flex justify-between items-center p-6 border-b border-[#ECE8E3]">
-              <h2 className="text-2xl font-serif tracking-widest">YUMI</h2>
+          <div className="yumi-drawer absolute left-0 top-0 h-full w-[85vw] max-w-xs overflow-y-auto flex flex-col">
+            <div className="flex justify-between items-center px-6 h-20 border-b border-[#3b2b23]/10">
+              <YumiLogo variant="word" decorative className="h-9 w-auto" />
               <button
                 onClick={() => setMobileOpen(false)}
-                className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-neutral-100"
+                className="w-11 h-11 flex items-center justify-center"
                 aria-label="Close menu"
               >
-                <FiX size={24} />
+                <FiX size={22} strokeWidth={1.5} />
               </button>
             </div>
 
-            <nav className="flex flex-col p-6 gap-1 text-base">
-              <Link
-                to="/"
-                onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
-              >
+            <nav className="yumi-drawer__nav flex flex-col p-6 gap-1">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="yumi-drawer__link">
                 Home
               </Link>
 
@@ -374,7 +333,8 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileShopOpen((prev) => !prev)}
-                  className="w-full min-h-[44px] flex items-center justify-between px-2 rounded-lg hover:bg-[#F8F5F1] font-medium"
+                  className="yumi-drawer__link w-full justify-between"
+                  aria-expanded={mobileShopOpen}
                 >
                   <span>Shop</span>
                   <FiChevronDown
@@ -382,21 +342,13 @@ export default function Navbar() {
                   />
                 </button>
                 {mobileShopOpen && (
-                  <div className="pl-4 flex flex-col gap-1 border-l border-[#ECE8E3] ml-2 my-1">
-                    {[
-                      { to: "/catalog", label: "All Products" },
-                      { to: "/nightwear", label: "Nightwear" },
-                      { to: "/abayas", label: "Abayas" },
-                      { to: "/kaftans", label: "Kaftans" },
-                      { to: "/coord-sets", label: "Co-ord Sets" },
-                      { to: "/new-arrivals", label: "New Arrivals" },
-                      { to: "/best-sellers", label: "Best Sellers" },
-                    ].map((item) => (
+                  <div className="pl-4 flex flex-col border-l border-[#3b2b23]/10 ml-1 my-1">
+                    {SHOP_LINKS.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setMobileOpen(false)}
-                        className="min-h-[44px] flex items-center px-2 text-sm text-[#6F6A65] rounded-lg hover:bg-[#F8F5F1]"
+                        className="yumi-drawer__link yumi-drawer__link--sub"
                       >
                         {item.label}
                       </Link>
@@ -415,19 +367,19 @@ export default function Navbar() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
+                  className="yumi-drawer__link"
                 >
                   {item.label}
                 </Link>
               ))}
 
-              <div className="border-t border-[#ECE8E3] my-3 pt-3 flex flex-col gap-1">
+              <div className="border-t border-[#3b2b23]/10 my-3 pt-3 flex flex-col gap-1">
                 {user ? (
                   <>
                     <Link
                       to="/profile"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
+                      className="yumi-drawer__link"
                     >
                       My Profile
                     </Link>
@@ -437,7 +389,7 @@ export default function Navbar() {
                         setMobileOpen(false);
                         navigate("/login", { replace: true });
                       }}
-                      className="min-h-[44px] flex items-center px-2 text-left text-red-600 rounded-lg hover:bg-red-50"
+                      className="yumi-drawer__link text-left text-[#a27779]"
                     >
                       Logout
                     </button>
@@ -447,14 +399,14 @@ export default function Navbar() {
                     <Link
                       to="/login"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
+                      className="yumi-drawer__link"
                     >
                       Login
                     </Link>
                     <Link
                       to="/signup"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[44px] flex items-center px-2 rounded-lg hover:bg-[#F8F5F1]"
+                      className="yumi-drawer__link"
                     >
                       Create Account
                     </Link>
