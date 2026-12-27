@@ -419,7 +419,7 @@
 
 .yumi-nav--home {
   margin-bottom: calc(-5rem - 1px); /* header height + hairline: hero sits flush */
-  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.8s var(--yh-ease), opacity 0.6s ease, background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
 }
 
 /* the large wordmark (.yh-mast) stands in for the header's own logo here;
@@ -434,6 +434,12 @@ html:not([data-yumi-hero="out"]) .yumi-nav--home {
   backdrop-filter: none;
   border-bottom-color: transparent;
   box-shadow: none;
+}
+
+html[data-yumi-hero="in"] .yumi-nav--home:not(:focus-within) {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .yumi-chat {
