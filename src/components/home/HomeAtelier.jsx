@@ -81,7 +81,7 @@ export default function HomeAtelier() {
   const [fit, setFit] = useState(FITS[0]);
   const fitRef = useRef(fit);
   const landRef = useRef(null); // where to stand when the stage steps aside
-  const live = !still && !reduce;
+  const live = !still;
 
   const pick = useCallback((next, { auto = false } = {}) => {
     if (!auto) {
@@ -141,11 +141,10 @@ export default function HomeAtelier() {
         stage = new FitStage(canvasRef.current, {
           rails: RAILS,
           dprCap: 2,
-          detail: phone ? 0.7 : 1,
-          onStruggle: (s) => {
-            // too much for this device: the still version takes over
-            landRef.current = s.story > 0.7 ? "room" : "start";
-            setStill(true);
+          detail: phone ? 0.7 : 0.85,
+          onStruggle: () => {
+            // Keep the scroll-driven stage active even on power-saving devices;
+            // Pace already lowers pixel resolution automatically.
           },
           onFrame: (s) => {
             const p = s.story;

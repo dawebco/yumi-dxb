@@ -20,13 +20,12 @@ export function useFinePointer() {
 let answer = null;
 
 /**
- * Whether to show the 3D parts at all. Visitors who ask for less motion or
- * for less data, and browsers without WebGL 2, get the still page.
+ * Whether to show the 3D parts. Only requires WebGL 2 support so laptops and
+ * phones with OS battery-saver / reduced-motion flags still get the core
+ * scroll-driven experience.
  */
 export function can3D() {
   if (typeof window === "undefined") return false;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
-  if (navigator.connection?.saveData) return false;
   if (answer === null) {
     try {
       const gl = window.WebGL2RenderingContext && document.createElement("canvas").getContext("webgl2");

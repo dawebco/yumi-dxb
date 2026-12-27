@@ -4,11 +4,9 @@ import { LOGO_HANGER, LOGO_VIEWBOX, LOGO_WORD } from "./yumiLogoPaths";
 
 const SEEN_KEY = "yumi-intro-seen";
 
-// Plays once per browser session, never for visitors who prefer less motion,
-// and never when the page opens part-way down (e.g. after going back).
+// Plays once per browser session when opening at the top of the page.
 function shouldPlay() {
   if (typeof window === "undefined") return false;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
   if (window.scrollY > 20) return false;
   try {
     if (window.sessionStorage.getItem(SEEN_KEY)) return false;
@@ -31,11 +29,6 @@ export default function HomeIntro() {
     if (phase === "draw") {
       root.dataset.yumiIntro = "playing";
       root.style.overflow = "hidden";
-      try {
-        window.sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        // ignore
-      }
       const lift = () => setPhase("lift");
       const timer = setTimeout(lift, 2000);
       window.addEventListener("keydown", lift);
@@ -49,6 +42,11 @@ export default function HomeIntro() {
       };
     }
     if (phase === "lift") {
+      try {
+        window.sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        // ignore
+      }
       root.dataset.yumiIntro = "done";
       root.style.overflow = "";
       const timer = setTimeout(() => setPhase("off"), 1400);
